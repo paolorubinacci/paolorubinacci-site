@@ -42,7 +42,13 @@
    "g": "Maarten",
    "grid": "files/youll-be-in-my-heart-grid.enc",
    "stems": {
-    "mix": "files/youll-be-in-my-heart-mix.enc"
+    "mix": "files/youll-be-in-my-heart-mix.enc",
+    "bass": "files/youll-be-in-my-heart-bass.enc",
+    "drums": "files/youll-be-in-my-heart-drums.enc",
+    "guitar": "files/youll-be-in-my-heart-guitar.enc",
+    "other": "files/youll-be-in-my-heart-other.enc",
+    "piano": "files/youll-be-in-my-heart-piano.enc",
+    "vocals": "files/youll-be-in-my-heart-vocals.enc"
    }
   },
   {
