@@ -1,1 +1,19 @@
-{"songs":[]}
+{
+ "songs": [
+  {
+   "id": "moving-too-fast",
+   "t": "Moving Too Fast",
+   "a": "The Last Five Years (Jason Robert Brown)"
+  },
+  {
+   "id": "i-cant-stand-still",
+   "t": "I Can't Stand Still",
+   "a": "Footloose"
+  },
+  {
+   "id": "youll-be-in-my-heart",
+   "t": "You'll Be in My Heart",
+   "a": "Tarzan (Phil Collins)"
+  }
+ ]
+}
