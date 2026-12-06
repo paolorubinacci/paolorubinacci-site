@@ -516,7 +516,7 @@ function recPanel(){
  const T=takes().slice().reverse(),me=meT(),cm=recMode()==='cuffie',ct=takes().find(x=>x.id===RC.cur);
  const L=Object.entries(ST.lat||{});
  p.innerHTML=(RC.busy?`<p class="load">${esc(RC.msg)}</p><div class="prog"><i style="width:${Math.round(RC.prog*100)}%"></i></div>`:
-  (RC.on?'':`<div class="pre"><button class="chip" data-rm="cuffie" aria-pressed="${cm}">Cuffie · Zoom</button><button class="chip" data-rm="cassa" aria-pressed="${!cm}">Cassa Bluetooth</button></div>`)+
+  (RC.on?'':`<div class="pre"><button class="chip" data-rmode="cuffie" aria-pressed="${cm}">Cuffie · Zoom</button><button class="chip" data-rmode="cassa" aria-pressed="${!cm}">Cassa Bluetooth</button></div>`)+
   `<button class="bigrec${RC.on?' stop':''}" id="recgo">${RC.on?'■ Ferma e salva':'● Registra'}</button>`)+
   (RC.on||RC.busy?'':cm?
    `<p class="note">La base ti arriva in cuffia e io registro solo quello che entra nello Zoom: poi lo metto a tempo sulla base. Spegni prima in «Tracce» quello che suoni tu. Sullo Zoom: <b>Loop Back spento</b> (se no registra anche la base) e Direct Monitor acceso per sentirti senza ritardo.</p>
@@ -598,7 +598,7 @@ async function downloadTake(id){
 $('#p-rec').addEventListener('click',async e=>{let b;
  if(e.target.id==='recgo'){RC.on?stopRec():startRec();return}
  if(e.target.id==='cal'){measureLat();return}
- if(b=e.target.closest('[data-rm]')){ST.recMode=b.dataset.rm;save();recPanel();return}
+ if(b=e.target.closest('[data-rmode]')){ST.recMode=b.dataset.rmode;save();recPanel();return}
  if(b=e.target.closest('[data-nd]')){nudge(+b.dataset.nd);return}
  if(e.target.closest('[data-mm]')){meSet(m=>m.mute=!m.mute);return}
  if(e.target.closest('[data-ms]')){meSet(m=>{m.solo=!m.solo;if(m.solo)m.mute=false});return}
@@ -658,6 +658,7 @@ function noAudioRow(s,mine,none){
  $('#pp').disabled=!!none;$('#pp').style.opacity=none?.35:1;
 }
 async function openSong(id){
+ await refreshData(1);
  const s=allSongs().find(x=>x.id===id);if(!s)return;CUR=s;
  if(needsKeyFor(s)&&!KEY){await askPw();if(!KEY)return}
  $('#list').classList.add('hide');$('#song').classList.remove('hide');scrollTo(0,0);
@@ -688,9 +689,16 @@ function askPw(){return new Promise(ok=>{pwRes=ok;$('#lock').classList.add('on')
 $('#lockf').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#pw').value;if(await tryPw(pw)){ST.pw=pw;save();$('#lock').classList.remove('on');$('#pwerr').textContent='';pwRes&&pwRes()}else $('#pwerr').textContent='Password sbagliata.'});
 $('#lock').addEventListener('click',e=>{if(e.target.id==='lock'){$('#lock').classList.remove('on');pwRes&&pwRes()}});
 
+/* aggiorna la lista quando torni nell'app (così le novità arrivano senza chiuderla) */
+let lastData=Date.now();
+async function refreshData(noOpen){if(Date.now()-lastData<20000)return;lastData=Date.now();
+ try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});const D=await r.json();if(JSON.stringify(D)===JSON.stringify(DATA))return;DATA=D;
+  try{const c=await caches.open('saladiprove-files');c.put('data.json',new Response(JSON.stringify(DATA)))}catch(e){}
+  await renderList();if(!noOpen&&CUR&&!E.playing&&!RC.on){const s=allSongs().find(x=>x.id===CUR.id);if(s&&s.grid&&!PDF)openSong(s.id)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshData()});
 /* avvio */
 (async()=>{
- try{const r=await fetch('data.json',{cache:'no-store'});DATA=await r.json()}catch(e){try{const c=await caches.open('saladiprove-files');const r=await c.match('data.json');if(r)DATA=await r.json()}catch(_){}}
+ try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});DATA=await r.json()}catch(e){try{const c=await caches.open('saladiprove-files');const r=await c.match('data.json');if(r)DATA=await r.json()}catch(_){}}
  try{const c=await caches.open('saladiprove-files');c.put('data.json',new Response(JSON.stringify(DATA)))}catch(e){}
  if(ST.pw&&DATA.check)await tryPw(ST.pw);
  await renderList();
