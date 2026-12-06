@@ -125,7 +125,13 @@
    "t": "Résiste",
    "a": "France Gall",
    "stems": {
-    "mix": "files/resiste-mix.enc"
+    "mix": "files/resiste-mix.enc",
+    "bass": "files/resiste-bass.enc",
+    "drums": "files/resiste-drums.enc",
+    "guitar": "files/resiste-guitar.enc",
+    "other": "files/resiste-other.enc",
+    "piano": "files/resiste-piano.enc",
+    "vocals": "files/resiste-vocals.enc"
    }
   },
   {
