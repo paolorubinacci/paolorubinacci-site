@@ -7,23 +7,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sala prove">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#16161a">
+<meta name="theme-color" content="#101218">
 <title>Sala prove · Paolo Rubinacci</title>
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap">
 <style>
-:root{--paper:#f4f1ea;--ink:#16161a;--mute:#6e6a62;--rule:#d9d3c7;--acc:#1f5560;--hot:#a3342f;--bar:#16161a;--barT:#f4f1ea;--barM:#9b968c;--sans:'Bricolage Grotesque',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--safe:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--paper:#121214;--ink:#ece8df;--mute:#8f8a80;--rule:#2b2a28;--acc:#6fb3bd;--hot:#e0726a;--bar:#0b0b0c}}
+:root{--paper:#101218;--ink:#eef0f4;--mute:#8a90a0;--rule:#252935;--acc:#ff5a3c;--hot:#ff5a3c;--bar:#191c25;--barT:#eef0f4;--barM:#8a90a0;--sans:'Bricolage Grotesque',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--safe:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--paper);color:var(--ink);font:400 15px/1.4 var(--sans)}
 button,input,select{font:inherit;color:inherit;background:none;border:0;border-radius:0}
 button{cursor:pointer}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
-header.top{padding:calc(env(safe-area-inset-top,0px) + 22px) 0 14px;border-bottom:1px solid var(--ink)}
+header.top{padding:calc(env(safe-area-inset-top,0px) + 22px) 0 14px;border-bottom:1px solid var(--rule)}
 .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.brand h1{font:700 30px/1 var(--sans);letter-spacing:-.03em}
+.brand h1{font:700 30px/1 var(--sans);letter-spacing:-.03em;display:flex;align-items:center;gap:12px}.rec{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,90,60,.18),0 0 18px rgba(255,90,60,.7);animation:rec 2.4s ease-in-out infinite}@keyframes rec{50%{opacity:.45}}
 .brand small{font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .tools{display:flex;gap:8px;margin-top:16px}
 .tools input{flex:1;min-width:0;border-bottom:1px solid var(--rule);padding:8px 0;font-size:16px}
@@ -37,18 +36,18 @@ ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14
 .sk{font:600 12px var(--sans);color:var(--acc);white-space:nowrap}
 .has{font:500 9px var(--sans);letter-spacing:.14em;color:var(--mute);white-space:nowrap}
 .has b{font-weight:600;color:var(--ink)}
-.gh{display:flex;justify-content:space-between;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:22px 0 6px;border-bottom:1px solid var(--ink)!important}.gh span{color:var(--mute)}
+.gh{display:flex;align-items:center;gap:10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:26px 0 8px;border-bottom:2px solid var(--gc)!important}.gh::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--gc)}.gh span{margin-left:auto;color:var(--mute)}
 .empty{color:var(--mute);padding:28px 0;font-size:14px}
 /* song */
-.shead{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px;border-bottom:1px solid var(--ink);display:flex;align-items:center;gap:12px}
+.shead{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:12px}
 .back{font-size:24px;line-height:1;padding:4px 10px 4px 0}
 .shead .tt{flex:1;min-width:0}
 .shead .tt b{display:block;font:600 20px/1.15 var(--sans);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shead .tt span{font-size:12px;color:var(--mute)}
-.ibtn{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 10px;white-space:nowrap}
+.ibtn{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 10px;white-space:nowrap}
 .grid{padding:14px 0 0}#abox{padding:0 0 calc(170px + var(--safe))}
-.grid canvas{display:block;width:100%;height:auto;background:#fff;margin:0 auto 10px;box-shadow:0 0 0 1px var(--rule)}
-.slot{border:1px dashed var(--rule);padding:26px 16px;text-align:center;color:var(--mute);font-size:14px}
+.grid canvas{display:block;width:100%;height:auto;background:#fff;margin:0 auto 10px}
+.slot{border:1px dashed #343949;padding:26px 16px;text-align:center;color:var(--mute);font-size:14px}
 .slot button{display:inline-block;margin-top:12px}
 .mine{display:flex;gap:16px;justify-content:flex-end;margin:6px 0 0;font-size:12px;color:var(--mute)}
 .mine button{text-decoration:underline;text-underline-offset:3px}
@@ -63,42 +62,42 @@ ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14
 #pl.on{display:block}
 .row1{display:flex;align-items:center;gap:12px}
 #pp{width:46px;height:46px;border:1px solid var(--barT);display:grid;place-items:center;font-size:18px;flex:none}
-#pp.go{background:var(--barT);color:var(--bar)}
+#pp.go{background:var(--acc);border-color:var(--acc);color:#fff}
 .tm{font:500 12px var(--sans);font-variant-numeric:tabular-nums;color:var(--barM);width:38px;text-align:center;flex:none}
 .scr{flex:1;position:relative;height:30px}
 .scr input{position:absolute;inset:0;width:100%;-webkit-appearance:none;appearance:none;background:transparent}
-.scr input::-webkit-slider-runnable-track{height:2px;background:#4a4842}
+.scr input::-webkit-slider-runnable-track{height:2px;background:#3a3f4d}
 .scr input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--barT);margin-top:-6px;border-radius:50%}
 .lp{position:absolute;top:13px;height:4px;background:var(--hot);pointer-events:none;opacity:.85}
-.row2{display:flex;margin-top:8px;border-top:1px solid #2e2d2a}
+.row2{display:flex;margin-top:8px;border-top:1px solid #2a2e3a}
 .row2 button{flex:1;padding:10px 0 2px;font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--barM)}
 .row2 button[aria-pressed=true]{color:var(--barT)}
-.row2 button.hot{color:#ff8a80}
-.panel{display:none;border-top:1px solid #2e2d2a;margin-top:6px;padding-top:10px;max-height:46vh;overflow:auto}
+.row2 button.hot{color:var(--acc)}
+.panel{display:none;border-top:1px solid #2a2e3a;margin-top:6px;padding-top:10px;max-height:46vh;overflow:auto}
 .panel.on{display:block}
 .trk{display:flex;align-items:center;gap:10px;padding:6px 0}
 .trk .n{width:72px;font-size:13px}
-.trk button{width:34px;height:30px;border:1px solid #4a4842;font:600 11px var(--sans);color:var(--barM)}
+.trk button{width:34px;height:30px;border:1px solid #3a3f4d;font:600 11px var(--sans);color:var(--barM)}
 .trk button[aria-pressed=true]{background:var(--barT);color:var(--bar);border-color:var(--barT)}
 .trk input{flex:1}
 .pre{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.pre button,.chip{border:1px solid #4a4842;padding:7px 10px;font:500 11px var(--sans);letter-spacing:.08em;color:var(--barT)}
+.pre button,.chip{border:1px solid #3a3f4d;padding:7px 10px;font:500 11px var(--sans);letter-spacing:.08em;color:var(--barT)}
 .chip[aria-pressed=true]{background:var(--barT);color:var(--bar)}
-.sec{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #2e2d2a}
+.sec{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #2a2e3a}
 .sec .go{flex:1;text-align:left;font-size:14px}
 .sec .go small{color:var(--barM);margin-left:8px;font-variant-numeric:tabular-nums}
 .sec .x{color:var(--barM);padding:0 6px}
-.sec.cur .go{color:#ff8a80}
+.sec.cur .go{color:var(--acc)}
 .met{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .met .bpm{font:600 32px/1 var(--sans);width:74px;text-align:center;font-variant-numeric:tabular-nums}
-.met .bb{width:40px;height:40px;border:1px solid #4a4842;font-size:18px}
+.met .bb{width:40px;height:40px;border:1px solid #3a3f4d;font-size:18px}
 .beats{display:flex;gap:6px;margin-top:10px}
-.beats i{width:12px;height:12px;border-radius:50%;background:#3a3934}
+.beats i{width:12px;height:12px;border-radius:50%;background:#2f3341}
 .beats i.on{background:var(--barT)}
-.beats i.on.a{background:#ff8a80}
+.beats i.on.a{background:var(--acc)}
 .note{font-size:12px;color:var(--barM);margin-top:8px}
 .load{font-size:12px;color:var(--barM);padding:4px 0}
-input[type=range]{accent-color:#f4f1ea}
+input[type=range]{accent-color:#ff5a3c}
 #lock{position:fixed;inset:0;z-index:50;background:var(--paper);display:none;place-items:center;padding:24px}
 #lock.on{display:grid}
 #lock form{max-width:320px;width:100%}
@@ -112,7 +111,7 @@ input[type=range]{accent-color:#f4f1ea}
 <body>
 <div id="list" class="wrap">
  <header class="top">
-  <div class="brand"><h1>Sala prove</h1><small>Paolo Rubinacci</small></div>
+  <div class="brand"><h1><i class="rec"></i>Sala prove</h1><small>Paolo Rubinacci</small></div>
   <div class="tools"><input id="q" type="search" placeholder="Cerca un brano" autocomplete="off"><button id="add">+ Brano</button></div>
  </header>
  <ol class="songs" id="songs"></ol>
@@ -213,6 +212,8 @@ const needsKey=()=>DATA.songs.some(s=>s.grid||s.stems);
 /* ---------- lista ---------- */
 const allSongs=()=>DATA.songs.concat(ST.local.map(s=>Object.assign({local:1},s)));
 let q='';
+const GC={Tutti:'#ff5a3c'},PAL=['#39d4c4','#ffc23d','#b48cff','#5aa9ff','#ff7ab6'];
+function gcol(g){if(!g)return 'var(--mute)';if(GC[g])return GC[g];const L=[...new Set(allSongs().map(s=>s.g).filter(x=>x&&!GC[x]))].sort();return PAL[L.indexOf(g)%PAL.length]}
 async function renderList(){
  const L=allSongs().filter(s=>!q||fold(s.t+' '+(s.a||'')).includes(fold(q))).sort((a,b)=>fold(a.t).localeCompare(fold(b.t),'it'));
  const d=await db().catch(()=>null);
@@ -221,7 +222,7 @@ async function renderList(){
  const row=(s,i)=>{
   const g=s.grid||mine[i][0],b=s.stems||mine[i][1],tr=s.stems&&Object.keys(s.stems).length>1;
   return `<li><button data-id="${esc(s.id)}"><span class="st">${esc(s.t)}</span><span class="sa">${esc(s.a||'')}</span>${s.key?`<span class="sk">${esc(s.key)}</span>`:''}<span class="has">${g?'<b>PDF</b>':''}${g&&b?' · ':''}${b?`<b>${tr?'TRACCE':'BASE'}</b>`:''}</span></button></li>`};
- $('#songs').innerHTML=L.length?G.map(g=>{const r=L.map((s,i)=>[s,i]).filter(([s])=>(s.g||'')===g);return (G.length>1?`<li class="gh">${esc(g||'Altri brani')}<span>${r.length}</span></li>`:'')+r.map(([s,i])=>row(s,i)).join('')}).join(''):
+ $('#songs').innerHTML=L.length?G.map(g=>{const r=L.map((s,i)=>[s,i]).filter(([s])=>(s.g||'')===g);return (G.length>1?`<li class="gh" style="--gc:${gcol(g)}">${esc(g||'Altri brani')}<span>${r.length}</span></li>`:'')+r.map(([s,i])=>row(s,i)).join('')}).join(''):
   `<li class="empty">${q?'Nessun brano trovato.':'Ancora nessun brano: aggiungine uno con «+ Brano», oppure dimmi quali mettere.'}</li>`;
 }
 $('#songs').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openSong(b.dataset.id)});
