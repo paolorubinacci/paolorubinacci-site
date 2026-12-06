@@ -7,19 +7,22 @@
    "id": "moving-too-fast",
    "t": "Moving Too Fast",
    "a": "The Last Five Years (Jason Robert Brown)",
-   "g": "Maarten"
+   "g": "Maarten",
+   "grid": "files/moving-too-fast-grid.enc"
   },
   {
    "id": "i-cant-stand-still",
    "t": "I Can't Stand Still",
    "a": "Footloose",
-   "g": "Maarten"
+   "g": "Maarten",
+   "grid": "files/i-cant-stand-still-grid.enc"
   },
   {
    "id": "youll-be-in-my-heart",
    "t": "You'll Be in My Heart",
    "a": "Tarzan (Phil Collins)",
-   "g": "Maarten"
+   "g": "Maarten",
+   "grid": "files/youll-be-in-my-heart-grid.enc"
   },
   {
    "id": "ugly-in-this-ugly-world",
@@ -30,14 +33,16 @@
   {
    "id": "it-takes-two",
    "t": "It Takes Two",
-   "a": "",
-   "g": "Maarten"
+   "a": "Hairspray",
+   "g": "Maarten",
+   "grid": "files/it-takes-two-grid.enc"
   },
   {
    "id": "honey-honey",
    "t": "Honey Honey",
    "a": "ABBA",
-   "g": "Tutti"
+   "g": "Tutti",
+   "grid": "files/honey-honey-grid.enc"
   },
   {
    "id": "la-loi-du-plus-fort",
@@ -54,8 +59,9 @@
   {
    "id": "burn",
    "t": "Burn",
-   "a": "",
-   "g": "Esther"
+   "a": "Hamilton",
+   "g": "Esther",
+   "grid": "files/burn-grid.enc"
   }
  ]
 }

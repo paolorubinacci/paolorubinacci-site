@@ -29,7 +29,7 @@ header.top{padding:calc(env(safe-area-inset-top,0px) + 22px) 0 14px;border-botto
 .tools input:focus{outline:none;border-color:var(--ink)}
 .tools button{font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:0 4px}
 ol.songs{list-style:none}
-ol.songs li{border-bottom:1px solid var(--rule)}
+ol.songs li{border-bottom:1px solid var(--rule)}ol.songs li:not(.gh):not(.empty){display:flex;align-items:center;gap:14px}.ck{flex:none;width:24px;height:24px;border:1.5px solid #4a5062;border-radius:4px;display:grid;place-items:center;cursor:pointer;position:relative}.ck::after{content:'';width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-2px);opacity:0}li.done .ck{background:var(--acc);border-color:var(--acc)}li.done .ck::after{opacity:1}li.done .st{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}li.done .sa{opacity:.6}ol.songs li button{flex:1;min-width:0}
 ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14px 0;text-align:left}
 .st{font:500 18px/1.2 var(--sans);letter-spacing:-.01em}
 .sa{color:var(--mute);font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -39,12 +39,12 @@ ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14
 .gh{display:flex;align-items:center;gap:10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:26px 0 8px;border-bottom:2px solid var(--gc)!important}.gh::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--gc)}.gh span{margin-left:auto;color:var(--mute)}
 .empty{color:var(--mute);padding:28px 0;font-size:14px}
 /* song */
-.shead{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:12px}
+.shead .ibtn{padding:8px 8px}.shead{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:12px}
 .back{font-size:24px;line-height:1;padding:4px 10px 4px 0}
 .shead .tt{flex:1;min-width:0}
 .shead .tt b{display:block;font:600 20px/1.15 var(--sans);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shead .tt span{font-size:12px;color:var(--mute)}
-.ibtn{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 10px;white-space:nowrap}
+.ibtn.on{background:var(--acc);border-color:var(--acc);color:#fff}.ibtn{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 10px;white-space:nowrap}
 .grid{padding:14px 0 0}#abox{padding:0 0 calc(170px + var(--safe))}
 .grid canvas{display:block;width:100%;height:auto;background:#fff;margin:0 auto 10px}
 .slot{border:1px dashed #343949;padding:26px 16px;text-align:center;color:var(--mute);font-size:14px}
@@ -121,7 +121,7 @@ input[type=range]{accent-color:#ff5a3c}
  <div class="shead">
   <button class="back" id="back" aria-label="Indietro">←</button>
   <div class="tt"><b id="sT"></b><span id="sA"></span></div>
-  <button class="ibtn" id="full">Schermo intero</button>
+  <button class="ibtn" id="dn">Fatto</button><button class="ibtn" id="full" aria-label="Schermo intero" style="font-size:17px;padding:5px 10px;letter-spacing:0">⤢</button>
  </div>
  <div class="grid" id="grid"></div>
  <div id="abox"></div>
@@ -177,7 +177,7 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fold=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const fmt=s=>{s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
 const LS='saladiprove-v1';
-let ST={local:[],secs:{},bpm:{},beats:{},pw:''};
+let ST={local:[],secs:{},bpm:{},beats:{},pw:'',done:{}};
 try{Object.assign(ST,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -221,11 +221,12 @@ async function renderList(){
  const G=[...new Set(L.map(s=>s.g||''))].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||(b==='Tutti'?1:0)-(a==='Tutti'?1:0)||a.localeCompare(b,'it'));
  const row=(s,i)=>{
   const g=s.grid||mine[i][0],b=s.stems||mine[i][1],tr=s.stems&&Object.keys(s.stems).length>1;
-  return `<li><button data-id="${esc(s.id)}"><span class="st">${esc(s.t)}</span><span class="sa">${esc(s.a||'')}</span>${s.key?`<span class="sk">${esc(s.key)}</span>`:''}<span class="has">${g?'<b>PDF</b>':''}${g&&b?' · ':''}${b?`<b>${tr?'TRACCE':'BASE'}</b>`:''}</span></button></li>`};
- $('#songs').innerHTML=L.length?G.map(g=>{const r=L.map((s,i)=>[s,i]).filter(([s])=>(s.g||'')===g);return (G.length>1?`<li class="gh" style="--gc:${gcol(g)}">${esc(g||'Altri brani')}<span>${r.length}</span></li>`:'')+r.map(([s,i])=>row(s,i)).join('')}).join(''):
+  const dn=!!(ST.done||{})[s.id];
+  return `<li class="${dn?'done':''}"><span class="ck" role="checkbox" aria-checked="${dn}" data-ck="${esc(s.id)}" aria-label="Fatto"></span><button data-id="${esc(s.id)}"><span class="st">${esc(s.t)}</span><span class="sa">${esc(s.a||'')}</span>${s.key?`<span class="sk">${esc(s.key)}</span>`:''}<span class="has">${g?'<b>PDF</b>':''}${g&&b?' · ':''}${b?`<b>${tr?'TRACCE':'BASE'}</b>`:''}</span></button></li>`};
+ $('#songs').innerHTML=L.length?G.map(g=>{const r=L.map((s,i)=>[s,i]).filter(([s])=>(s.g||'')===g);const nd=r.filter(([s])=>(ST.done||{})[s.id]).length;return (G.length>1?`<li class="gh" style="--gc:${gcol(g)}">${esc(g||'Altri brani')}<span>${nd}/${r.length}</span></li>`:'')+r.map(([s,i])=>row(s,i)).join('')}).join(''):
   `<li class="empty">${q?'Nessun brano trovato.':'Ancora nessun brano: aggiungine uno con «+ Brano», oppure dimmi quali mettere.'}</li>`;
 }
-$('#songs').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openSong(b.dataset.id)});
+$('#songs').addEventListener('click',e=>{const c=e.target.closest('[data-ck]');if(c){ST.done=ST.done||{};const i=c.dataset.ck;if(ST.done[i])delete ST.done[i];else ST.done[i]=1;save();renderList();return}const b=e.target.closest('[data-id]');if(b)openSong(b.dataset.id)});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim();renderList()});
 $('#add').addEventListener('click',()=>{
  const t=prompt('Titolo del brano');if(!t||!t.trim())return;const a=prompt('Artista (facoltativo)')||'';
@@ -256,6 +257,8 @@ async function loadPdf(s){
  g.innerHTML=`<div class="mine">${mine?'<button data-rm="grid">Togli la griglia caricata</button>':''}<button data-up="pdf">${mine||s.grid?'Sostituisci griglia':'Carica griglia'}</button></div>`;
  $('#full').classList.remove('hide');drawPdf(g);
 }
+function dnUI(){const d=CUR&&(ST.done||{})[CUR.id];$('#dn').textContent=d?'✓ Fatto':'Fatto';$('#dn').classList.toggle('on',!!d)}
+$('#dn').addEventListener('click',()=>{if(!CUR)return;ST.done=ST.done||{};if(ST.done[CUR.id])delete ST.done[CUR.id];else ST.done[CUR.id]=1;save();dnUI()});
 $('#full').addEventListener('click',()=>{const f=$('#fs');f.innerHTML='<div class="mine" style="display:none"></div>';f.classList.add('on');document.body.style.overflow='hidden';drawPdf(f)});
 $('#fsx').addEventListener('click',()=>{$('#fs').classList.remove('on');$('#fs').innerHTML='';document.body.style.overflow=''});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#fs').classList.contains('on'))drawPdf($('#fs'));else if(PDF)drawPdf($('#grid'))},250)});
@@ -439,7 +442,7 @@ async function openSong(id){
  $('#sT').textContent=s.t;$('#sA').textContent=[s.a,s.key,s.bpm?s.bpm+' bpm':''].filter(Boolean).join(' · ');
  M.bpm=ST.bpm[s.id]||s.bpm||90;M.beats=ST.beats[s.id]||s.beats||4;
  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed','false'));
- history.pushState({s:id},'','#'+id);
+ history.pushState({s:id},'','#'+id);dnUI();
  await loadPdf(s);await loadAudio(s);
 }
 function closeSong(){stopAll();E.playing=false;if(M.on)mStop();CUR=null;PDF=null;$('#pl').classList.remove('on');$('#song').classList.add('hide');$('#list').classList.remove('hide');$('#fs').classList.remove('on');$('#fs').innerHTML='';document.body.style.overflow='';renderList()}
