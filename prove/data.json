@@ -66,7 +66,16 @@
    "t": "Honey Honey",
    "a": "ABBA",
    "g": "Tutti",
-   "grid": "files/honey-honey-grid.enc"
+   "grid": "files/honey-honey-grid.enc",
+   "stems": {
+    "mix": "files/honey-honey-mix.enc",
+    "bass": "files/honey-honey-bass.enc",
+    "drums": "files/honey-honey-drums.enc",
+    "guitar": "files/honey-honey-guitar.enc",
+    "other": "files/honey-honey-other.enc",
+    "piano": "files/honey-honey-piano.enc",
+    "vocals": "files/honey-honey-vocals.enc"
+   }
   },
   {
    "id": "la-loi-du-plus-fort",
