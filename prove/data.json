@@ -87,7 +87,13 @@
    "g": "Esther",
    "grid": "files/burn-grid.enc",
    "stems": {
-    "mix": "files/burn-mix.enc"
+    "mix": "files/burn-mix.enc",
+    "bass": "files/burn-bass.enc",
+    "drums": "files/burn-drums.enc",
+    "guitar": "files/burn-guitar.enc",
+    "other": "files/burn-other.enc",
+    "piano": "files/burn-piano.enc",
+    "vocals": "files/burn-vocals.enc"
    }
   },
   {
