@@ -37,6 +37,7 @@ ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14
 .sk{font:600 12px var(--sans);color:var(--acc);white-space:nowrap}
 .has{font:500 9px var(--sans);letter-spacing:.14em;color:var(--mute);white-space:nowrap}
 .has b{font-weight:600;color:var(--ink)}
+.gh{display:flex;justify-content:space-between;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);padding:22px 0 6px;border-bottom:1px solid var(--ink)!important}.gh span{color:var(--mute)}
 .empty{color:var(--mute);padding:28px 0;font-size:14px}
 /* song */
 .shead{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px;border-bottom:1px solid var(--ink);display:flex;align-items:center;gap:12px}
@@ -216,9 +217,11 @@ async function renderList(){
  const L=allSongs().filter(s=>!q||fold(s.t+' '+(s.a||'')).includes(fold(q))).sort((a,b)=>fold(a.t).localeCompare(fold(b.t),'it'));
  const d=await db().catch(()=>null);
  const mine=await Promise.all(L.map(async s=>[!!(await dget(s.id+':grid')),!!(await dget(s.id+':audio'))]));
- $('#songs').innerHTML=L.length?L.map((s,i)=>{
+ const G=[...new Set(L.map(s=>s.g||''))].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||a.localeCompare(b,'it'));
+ const row=(s,i)=>{
   const g=s.grid||mine[i][0],b=s.stems||mine[i][1],tr=s.stems&&Object.keys(s.stems).length>1;
-  return `<li><button data-id="${esc(s.id)}"><span class="st">${esc(s.t)}</span><span class="sa">${esc(s.a||'')}</span>${s.key?`<span class="sk">${esc(s.key)}</span>`:''}<span class="has">${g?'<b>PDF</b>':''}${g&&b?' · ':''}${b?`<b>${tr?'TRACCE':'BASE'}</b>`:''}</span></button></li>`}).join(''):
+  return `<li><button data-id="${esc(s.id)}"><span class="st">${esc(s.t)}</span><span class="sa">${esc(s.a||'')}</span>${s.key?`<span class="sk">${esc(s.key)}</span>`:''}<span class="has">${g?'<b>PDF</b>':''}${g&&b?' · ':''}${b?`<b>${tr?'TRACCE':'BASE'}</b>`:''}</span></button></li>`};
+ $('#songs').innerHTML=L.length?G.map(g=>{const r=L.map((s,i)=>[s,i]).filter(([s])=>(s.g||'')===g);return (G.length>1?`<li class="gh">${esc(g||'Altri brani')}<span>${r.length}</span></li>`:'')+r.map(([s,i])=>row(s,i)).join('')}).join(''):
   `<li class="empty">${q?'Nessun brano trovato.':'Ancora nessun brano: aggiungine uno con «+ Brano», oppure dimmi quali mettere.'}</li>`;
 }
 $('#songs').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openSong(b.dataset.id)});

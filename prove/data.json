@@ -1,19 +1,57 @@
 {
+ "salt": "eL42yazLL/ikAVy1560o5g==",
+ "iter": 150000,
+ "check": "IUevk5vJf1blHBxtL8aPa06UezL0UNROBBNLQ7Iz",
  "songs": [
   {
    "id": "moving-too-fast",
    "t": "Moving Too Fast",
-   "a": "The Last Five Years (Jason Robert Brown)"
+   "a": "The Last Five Years (Jason Robert Brown)",
+   "g": "Maarten"
   },
   {
    "id": "i-cant-stand-still",
    "t": "I Can't Stand Still",
-   "a": "Footloose"
+   "a": "Footloose",
+   "g": "Maarten"
   },
   {
    "id": "youll-be-in-my-heart",
    "t": "You'll Be in My Heart",
-   "a": "Tarzan (Phil Collins)"
+   "a": "Tarzan (Phil Collins)",
+   "g": "Maarten"
+  },
+  {
+   "id": "ugly-in-this-ugly-world",
+   "t": "Ugly in This Ugly World",
+   "a": "",
+   "g": "Maarten"
+  },
+  {
+   "id": "it-takes-two",
+   "t": "It Takes Two",
+   "a": "",
+   "g": "Maarten"
+  },
+  {
+   "id": "honey-honey",
+   "t": "Honey Honey",
+   "a": "ABBA"
+  },
+  {
+   "id": "la-loi-du-plus-fort",
+   "t": "La loi du plus fort",
+   "a": ""
+  },
+  {
+   "id": "baby-one-more-time",
+   "t": "...Baby One More Time",
+   "a": "Britney Spears"
+  },
+  {
+   "id": "burn",
+   "t": "Burn",
+   "a": ""
   }
  ]
 }
