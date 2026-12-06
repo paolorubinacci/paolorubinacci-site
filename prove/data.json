@@ -43,7 +43,16 @@
    "id": "ugly-in-this-ugly-world",
    "t": "Ugly in This Ugly World",
    "a": "",
-   "g": "Maarten"
+   "g": "Maarten",
+   "stems": {
+    "mix": "files/ugly-in-this-ugly-world-mix.enc",
+    "bass": "files/ugly-in-this-ugly-world-bass.enc",
+    "drums": "files/ugly-in-this-ugly-world-drums.enc",
+    "guitar": "files/ugly-in-this-ugly-world-guitar.enc",
+    "other": "files/ugly-in-this-ugly-world-other.enc",
+    "piano": "files/ugly-in-this-ugly-world-piano.enc",
+    "vocals": "files/ugly-in-this-ugly-world-vocals.enc"
+   }
   },
   {
    "id": "it-takes-two",
