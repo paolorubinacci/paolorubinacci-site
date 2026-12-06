@@ -50,7 +50,16 @@
    "t": "It Takes Two",
    "a": "Hairspray",
    "g": "Maarten",
-   "grid": "files/it-takes-two-grid.enc"
+   "grid": "files/it-takes-two-grid.enc",
+   "stems": {
+    "mix": "files/it-takes-two-mix.enc",
+    "bass": "files/it-takes-two-bass.enc",
+    "drums": "files/it-takes-two-drums.enc",
+    "guitar": "files/it-takes-two-guitar.enc",
+    "other": "files/it-takes-two-other.enc",
+    "piano": "files/it-takes-two-piano.enc",
+    "vocals": "files/it-takes-two-vocals.enc"
+   }
   },
   {
    "id": "honey-honey",
