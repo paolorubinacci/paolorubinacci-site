@@ -122,8 +122,9 @@ function setRole(s,r){const t=Object.assign({},tagsOf(s));const cur=t.s&&t.e?'se
  delete t.s;delete t.e;if(cur!==r){if(r.includes('s'))t.s=1;if(r.includes('e'))t.e=1}st.tags[s.t]=t;save()}
 function setBang(s){const t=Object.assign({},tagsOf(s));if(t.b)delete t.b;else t.b=1;st.tags[s.t]=t;save()}
 function dots(s){const t=tagsOf(s);let d='';if(t.s)d+='<i class="sq c-s"></i>';if(t.e)d+='<i class="sq c-e"></i>';if(t.b)d+='<i class="sq c-b"></i>';return d?`<span class="tags">${d}</span>`:''}
-function roleHtml(s,key){const t=tagsOf(s),r=t.s&&t.e?'se':t.s?'s':t.e?'e':'';
- return `<div class="rl"><button data-r="s" data-k="${key}" aria-pressed="${r==='s'}"><i class="sq c-s"></i>Inizio</button><button data-r="e" data-k="${key}" aria-pressed="${r==='e'}"><i class="sq c-e"></i>Fine</button><button data-r="se" data-k="${key}" aria-pressed="${r==='se'}"><i class="sq c-s"></i><i class="sq c-e"></i>Entrambi</button><button data-b="1" data-k="${key}" aria-pressed="${!!t.b}"><i class="sq c-b"></i>Banger</button></div>`}
+function roleHtml(s,key){const t=tagsOf(s);
+ return `<div class="rl"><button data-r="s" data-k="${key}" aria-pressed="${!!t.s}"><i class="sq c-s"></i>Inizio</button><button data-r="e" data-k="${key}" aria-pressed="${!!t.e}"><i class="sq c-e"></i>Fine</button><button data-r="b" data-k="${key}" aria-pressed="${!!t.b}"><i class="sq c-b"></i>Banger</button></div>`}
+function togTag(s,f){const t=Object.assign({},tagsOf(s));if(t[f])delete t[f];else t[f]=1;st.tags[s.t]=t;save()}
 function mineHtml(s){const m=MINE.mix[s.t]||[];const L=x=>ALL[x]?`<button class="lnk" data-go="${esc(x)}">${esc(x)}</button>`:esc(x);
  const W=(MINE.worlds||[]).filter(w=>w.songs.includes(s.t));const H=(MINE.worlds||[]).some(w=>w.hook&&w.hook.song===s.t);if(!m.length&&!W.length&&!H)return '';
  let r=m.map(x=>`Con ${L(x.w)}: ${esc(x.t)}`);
@@ -179,7 +180,7 @@ document.getElementById('list').addEventListener('click',e=>{let b;const Q=QQ();
  if(b=e.target.closest('[data-done]')){Q.splice(+b.dataset.done,1);open=null;save();render();return}
  if(b=e.target.closest('[data-clr]')){st.queue=[];open=null;save();render();return}
  if(b=e.target.closest('[data-go]')){const x=ALL[b.dataset.go];if(!x)return;const inT=st.cat==='new'&&TN&&TN.groups.some(G=>G.songs.includes(b.dataset.go));if(st.cat!=='all'&&st.cat!==x.k&&!inT){st.cat='all';save()}q='';qi.value='';open=x.k+':'+x.s.id;render();const el=document.getElementById('r-'+open);if(el)el.scrollIntoView({block:'center'});return}
- if(b=e.target.closest('[data-r],[data-b]')){const [k,id]=b.dataset.k.split(/:(.*)/);const s=SETS[+k].songs.find(x=>x.id===id);if(b.dataset.r)setRole(s,b.dataset.r);else setBang(s);render();const el=document.getElementById('r-'+b.dataset.k);if(el){scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector('.bar').offsetHeight-8,behavior:'smooth'})}return}
+ if(b=e.target.closest('[data-r]')){const [k,id]=b.dataset.k.split(/:(.*)/);const s=SETS[+k].songs.find(x=>x.id===id);togTag(s,b.dataset.r);render();const el=document.getElementById('r-'+b.dataset.k);if(el){scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector('.bar').offsetHeight-8,behavior:'smooth'})}return}
  if(b=e.target.closest('[data-l]')){const i=b.dataset.l;if(st.learned[i])delete st.learned[i];else st.learned[i]=1;save();render();return}
  if(b=e.target.closest('[data-o]')){open=open===b.dataset.o?null:b.dataset.o;render()}
 });
