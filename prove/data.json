@@ -36,22 +36,26 @@
   {
    "id": "honey-honey",
    "t": "Honey Honey",
-   "a": "ABBA"
+   "a": "ABBA",
+   "g": "Tutti"
   },
   {
    "id": "la-loi-du-plus-fort",
    "t": "La loi du plus fort",
-   "a": ""
+   "a": "",
+   "g": "Marika"
   },
   {
    "id": "baby-one-more-time",
    "t": "...Baby One More Time",
-   "a": "Britney Spears"
+   "a": "Britney Spears",
+   "g": "Marika"
   },
   {
    "id": "burn",
    "t": "Burn",
-   "a": ""
+   "a": "",
+   "g": "Esther"
   }
  ]
 }

@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap">
 <style>
 :root{--paper:#f4f1ea;--ink:#16161a;--mute:#6e6a62;--rule:#d9d3c7;--acc:#1f5560;--hot:#a3342f;--bar:#16161a;--barT:#f4f1ea;--barM:#9b968c;--sans:'Bricolage Grotesque',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--safe:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--paper:#121214;--ink:#ece8df;--mute:#8f8a80;--rule:#2b2a28;--acc:#6fb3bd;--hot:#e0726a;--bar:#0b0b0c}}
@@ -23,7 +23,7 @@ button{cursor:pointer}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
 header.top{padding:calc(env(safe-area-inset-top,0px) + 22px) 0 14px;border-bottom:1px solid var(--ink)}
 .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.brand h1{font:italic 400 34px/1 var(--serif);letter-spacing:-.01em}
+.brand h1{font:700 30px/1 var(--sans);letter-spacing:-.03em}
 .brand small{font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .tools{display:flex;gap:8px;margin-top:16px}
 .tools input{flex:1;min-width:0;border-bottom:1px solid var(--rule);padding:8px 0;font-size:16px}
@@ -32,18 +32,18 @@ header.top{padding:calc(env(safe-area-inset-top,0px) + 22px) 0 14px;border-botto
 ol.songs{list-style:none}
 ol.songs li{border-bottom:1px solid var(--rule)}
 ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14px 0;text-align:left}
-.st{font:400 20px/1.15 var(--serif)}
+.st{font:500 18px/1.2 var(--sans);letter-spacing:-.01em}
 .sa{color:var(--mute);font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sk{font:600 12px var(--sans);color:var(--acc);white-space:nowrap}
 .has{font:500 9px var(--sans);letter-spacing:.14em;color:var(--mute);white-space:nowrap}
 .has b{font-weight:600;color:var(--ink)}
-.gh{display:flex;justify-content:space-between;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);padding:22px 0 6px;border-bottom:1px solid var(--ink)!important}.gh span{color:var(--mute)}
+.gh{display:flex;justify-content:space-between;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:22px 0 6px;border-bottom:1px solid var(--ink)!important}.gh span{color:var(--mute)}
 .empty{color:var(--mute);padding:28px 0;font-size:14px}
 /* song */
 .shead{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px;border-bottom:1px solid var(--ink);display:flex;align-items:center;gap:12px}
 .back{font-size:24px;line-height:1;padding:4px 10px 4px 0}
 .shead .tt{flex:1;min-width:0}
-.shead .tt b{display:block;font:400 22px/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shead .tt b{display:block;font:600 20px/1.15 var(--sans);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shead .tt span{font-size:12px;color:var(--mute)}
 .ibtn{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 10px;white-space:nowrap}
 .grid{padding:14px 0 0}#abox{padding:0 0 calc(170px + var(--safe))}
@@ -90,7 +90,7 @@ ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14
 .sec .x{color:var(--barM);padding:0 6px}
 .sec.cur .go{color:#ff8a80}
 .met{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.met .bpm{font:400 34px/1 var(--serif);width:74px;text-align:center;font-variant-numeric:tabular-nums}
+.met .bpm{font:600 32px/1 var(--sans);width:74px;text-align:center;font-variant-numeric:tabular-nums}
 .met .bb{width:40px;height:40px;border:1px solid #4a4842;font-size:18px}
 .beats{display:flex;gap:6px;margin-top:10px}
 .beats i{width:12px;height:12px;border-radius:50%;background:#3a3934}
@@ -102,7 +102,7 @@ input[type=range]{accent-color:#f4f1ea}
 #lock{position:fixed;inset:0;z-index:50;background:var(--paper);display:none;place-items:center;padding:24px}
 #lock.on{display:grid}
 #lock form{max-width:320px;width:100%}
-#lock h2{font:italic 400 30px var(--serif);margin-bottom:6px}
+#lock h2{font:700 28px var(--sans);letter-spacing:-.03em;margin-bottom:6px}
 #lock p{color:var(--mute);font-size:13px;margin-bottom:16px}
 #lock input{width:100%;border-bottom:1px solid var(--ink);padding:10px 0;font-size:17px}
 #lock button{margin-top:16px}
@@ -217,7 +217,7 @@ async function renderList(){
  const L=allSongs().filter(s=>!q||fold(s.t+' '+(s.a||'')).includes(fold(q))).sort((a,b)=>fold(a.t).localeCompare(fold(b.t),'it'));
  const d=await db().catch(()=>null);
  const mine=await Promise.all(L.map(async s=>[!!(await dget(s.id+':grid')),!!(await dget(s.id+':audio'))]));
- const G=[...new Set(L.map(s=>s.g||''))].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||a.localeCompare(b,'it'));
+ const G=[...new Set(L.map(s=>s.g||''))].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||(b==='Tutti'?1:0)-(a==='Tutti'?1:0)||a.localeCompare(b,'it'));
  const row=(s,i)=>{
   const g=s.grid||mine[i][0],b=s.stems||mine[i][1],tr=s.stems&&Object.keys(s.stems).length>1;
   return `<li><button data-id="${esc(s.id)}"><span class="st">${esc(s.t)}</span><span class="sa">${esc(s.a||'')}</span>${s.key?`<span class="sk">${esc(s.key)}</span>`:''}<span class="has">${g?'<b>PDF</b>':''}${g&&b?' · ':''}${b?`<b>${tr?'TRACCE':'BASE'}</b>`:''}</span></button></li>`};
