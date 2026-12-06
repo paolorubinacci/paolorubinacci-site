@@ -10,7 +10,13 @@
    "g": "Maarten",
    "grid": "files/moving-too-fast-grid.enc",
    "stems": {
-    "mix": "files/moving-too-fast-mix.enc"
+    "mix": "files/moving-too-fast-mix.enc",
+    "bass": "files/moving-too-fast-bass.enc",
+    "drums": "files/moving-too-fast-drums.enc",
+    "guitar": "files/moving-too-fast-guitar.enc",
+    "other": "files/moving-too-fast-other.enc",
+    "piano": "files/moving-too-fast-piano.enc",
+    "vocals": "files/moving-too-fast-vocals.enc"
    }
   },
   {
