@@ -268,7 +268,7 @@ let AC=null;
 const ac=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}if(AC.state==='suspended')AC.resume();return AC};
 const NAMES={mix:'Originale',piano:'Piano',bass:'Basso',drums:'Batteria',vocals:'Voce',guitar:'Chitarra',other:'Altro'};
 const E={tracks:[],dur:0,playing:false,pos:0,rate:1,A:null,B:null,loop:false,src:[],t0:0,off:0,el:null,url:null,dirty:true,mode:'stems'};
-const stemTracks=()=>E.tracks.filter(t=>t.k!=='mix');
+const ORD=['piano','vocals','bass','drums','guitar','other'];const stemTracks=()=>E.tracks.filter(t=>t.k!=='mix').sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k));
 function useStems(){return E.mode==='stems'&&stemTracks().length>0}
 function active(){if(useStems())return stemTracks();const m=E.tracks.filter(t=>t.k==='mix');return m.length?m:stemTracks()}
 function eg(t){if(t.k==='mix')return t.vol;const S=stemTracks(),solo=S.some(x=>x.solo);if(t.mute)return 0;if(solo&&!t.solo)return 0;return t.vol}
