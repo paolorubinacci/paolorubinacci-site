@@ -99,12 +99,6 @@
    "g": "Marika"
   },
   {
-   "id": "baby-one-more-time",
-   "t": "...Baby One More Time",
-   "a": "Britney Spears",
-   "g": "Marika"
-  },
-  {
    "id": "burn",
    "t": "Burn",
    "a": "Hamilton",
@@ -126,6 +120,21 @@
    "a": "France Gall",
    "stems": {
     "mix": "files/resiste-mix.enc"
+   }
+  },
+  {
+   "id": "baby-one-more-time",
+   "t": "...Baby One More Time",
+   "a": "& Juliet",
+   "g": "Marika",
+   "stems": {
+    "mix": "files/baby-one-more-time-mix.enc",
+    "bass": "files/baby-one-more-time-bass.enc",
+    "drums": "files/baby-one-more-time-drums.enc",
+    "guitar": "files/baby-one-more-time-guitar.enc",
+    "other": "files/baby-one-more-time-other.enc",
+    "piano": "files/baby-one-more-time-piano.enc",
+    "vocals": "files/baby-one-more-time-vocals.enc"
    }
   }
  ]
