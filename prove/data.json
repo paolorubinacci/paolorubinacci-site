@@ -19,8 +19,8 @@
     "vocals": "files/moving-too-fast-vocals.enc"
    },
    "nord": {
-    "p": "P1",
-    "t": "Piano protagonista (nel file suona per ~70% del pezzo), archi in secondo piano: P1 con Timbre MID."
+    "p": "P2",
+    "t": "Orchestrazione originale: piano, chitarra, violino, 2 violoncelli, basso. Nel file il piano guida, gli archi entrano soprattutto nella parte centrale: archi bassi, alzali col pedale nelle sezioni dove ci sono."
    }
   },
   {
@@ -39,8 +39,8 @@
     "vocals": "files/i-cant-stand-still-vocals.enc"
    },
    "nord": {
-    "p": "P1",
-    "t": "Pop-rock anni '80 in crome pari: P1 con Timbre BRIGHT."
+    "p": "P2",
+    "t": "Footloose a Broadway: piano e synth (Doug Katsaros), violino, violoncello, fiati. Nel file piano metà del tempo, archi/synth a tratti: archi bassi o col pedale."
    }
   },
   {
@@ -59,8 +59,8 @@
     "vocals": "files/youll-be-in-my-heart-vocals.enc"
    },
    "nord": {
-    "p": "P2",
-    "t": "Nel file il piano quasi non c'è: portano chitarra e archi/orchestra. Intro ad archi soli (Piano A spento), poi P2 con piano leggero che fa il ritmo della chitarra."
+    "p": "P3",
+    "t": "Nel file il piano quasi non c'è: chitarra e archi/orchestra portano tutto. P3 con Piano A spento all'inizio (solo archi), poi piano leggero a destra."
    }
   },
   {
@@ -78,8 +78,8 @@
     "vocals": "files/ugly-in-this-ugly-world-vocals.enc"
    },
    "nord": {
-    "p": "P1",
-    "t": "Domina la chitarra (piano quasi assente nel file): P1 Timbre MID, comping leggero nel registro medio."
+    "p": "P2",
+    "t": "Everybody's Talking About Jamie. Nel file domina la chitarra, il piano appare solo verso la fine e c'è un tappeto di archi/synth nella parte centrale: suona soprattutto gli archi, piano leggero."
    }
   },
   {
@@ -99,7 +99,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Ballata anni '60: archi/fiati nel file per gran parte del pezzo. P2 con archi bassi a tappeto, piano in terzinato."
+    "t": "Ballata anni '60: nel file la parte «altro» (archi/fiati) c'è per ~3/4 del brano, il piano a tratti in terzinato. Archi un po' più alti del solito."
    }
   },
   {
@@ -118,18 +118,18 @@
     "vocals": "files/honey-honey-vocals.enc"
    },
    "nord": {
-    "p": "P1",
-    "t": "Chitarra acustica e band piene: P1 Timbre BRIGHT, parte ritmica."
+    "p": "P2",
+    "t": "Film 2008: Benny Andersson al piano e tastiere, chitarre e bouzouki. Nel file chitarra e «altro» sempre presenti, piano a tratti. Variante ABBA: nel Synth A prova gli archi Mellotron (nell'originale del 1973 c'erano mellotron, Moog e piano)."
    }
   },
   {
    "id": "la-loi-du-plus-fort",
    "t": "La loi du plus fort",
-   "a": "",
+   "a": "Mamma Mia! (versione francese)",
    "g": "Marika",
    "nord": {
-    "p": "P1",
-    "t": "Proposta provvisoria: senza base non ho potuto controllare la strumentazione."
+    "p": "P2",
+    "t": "È «The Winner Takes It All» in francese (Mamma Mia!). Ballata guidata dal piano con archi: P2. Senza la base non ho potuto verificare il tuo file."
    }
   },
   {
@@ -149,7 +149,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Piano + archi (quartetto) nel file. P2; se carichi lo Spitfire String Quintet usalo al posto degli archi d'ensemble."
+    "t": "Orchestrazione da camera, senza synth: piano + archi. Nel file il piano suona ~70% del brano. Se carichi lo Spitfire String Quintet, usalo come Synth A al posto dell'ensemble."
    }
   },
   {
@@ -167,7 +167,7 @@
    },
    "nord": {
     "p": "P1",
-    "t": "Il piano guida tutto il pezzo (~80% nel file): P1 Timbre BRIGHT."
+    "t": "Michel Berger: il piano guida tutto (~80% nel file); la parte «altro» è fatta di colpi brevi di synth, non archi tenuti. Piano solo, BRIGHT."
    }
   },
   {
@@ -185,25 +185,25 @@
     "vocals": "files/baby-one-more-time-vocals.enc"
    },
    "nord": {
-    "p": "P1",
-    "t": "Riff di piano in primo piano: P1 Timbre BRIGHT, Comp a ore 10."
+    "p": "P3",
+    "t": "Versione & Juliet: ballad lenta con sezione d'archi vera (violini, viola, violoncello) e il riff di piano originale. Nel file gli archi ci sono quasi sempre, più presenti del piano. Destra: riff e accordi di piano con archi; sinistra: archi tenuti."
    }
   }
  ],
  "nord": {
-  "intro": "Proposta da approvare. Due programmi per tutto il set; i valori delle manopole sono a ore (12 = metà corsa) e vanno rifiniti a orecchio sul tuo Nord.",
+  "intro": "Proposta v2, da approvare. Tre programmi per tutti i brani. Il Nord Piano 5 ha 4 suoni in tutto (Piano A e B, Synth A e B): ognuno va a sinistra (LO), a destra (UP) o su tutta la tastiera, con un solo punto di split. Valori a ore (12 = metà corsa), da rifinire a orecchio. Consiglio forte: un pedale d'espressione sul Ctrl Ped, assegnato come Volume al solo layer archi: così dosi gli archi col piede senza cambiare programma.",
   "programs": [
    {
     "id": "P1",
-    "name": "P1 · Piano pop",
+    "name": "P1 · Piano",
     "rows": [
      [
       "Piano A",
-      "Grand, il più chiaro tra quelli caricati, versione grande (Lrg/XL se c'è)"
+      "Grand chiaro, versione Lrg/XL se c'è; tutta la tastiera"
      ],
      [
       "Timbre",
-      "MID (BRIGHT per i pezzi più pop e forti)"
+      "BRIGHT"
      ],
      [
       "KB Touch",
@@ -211,7 +211,7 @@
      ],
      [
       "String Resonance",
-      "ON, livello basso nel menu Sound"
+      "ON, livello basso"
      ],
      [
       "Pedal Noise",
@@ -219,39 +219,31 @@
      ],
      [
       "Soft Release",
-      "OFF: in band il piano resta più definito"
-     ],
-     [
-      "Piano B / Sample Synth",
       "OFF"
      ],
      [
-      "Amp/Comp",
-      "COMP, manopola a ore 9: tiene uniformi i picchi per il fonico"
+      "Piano B, Synth A/B",
+      "OFF"
      ],
      [
-      "EQ Bass (100 Hz)",
-      "−3 dB: lascia spazio al basso"
+      "Amp/Comp (sul piano)",
+      "COMP a ore 9"
      ],
      [
-      "EQ Mid",
-      "−2 dB a ~400 Hz: toglie il fango"
-     ],
-     [
-      "EQ Treble (4 kHz)",
-      "+1/+2 dB"
+      "EQ",
+      "Bass −3 dB · Mid −2 dB a ~400 Hz · Treble +1/+2 dB"
      ],
      [
       "Reverb",
-      "ROOM, DARK, Dry/Wet a ore 9: poco, il fonico aggiunge il suo"
+      "ROOM, DARK, Dry/Wet a ore 9"
      ],
      [
-      "Delay, Mod 1, Mod 2",
+      "Delay, Mod",
       "OFF"
      ],
      [
       "Livello",
-      "Piano a circa 2/3; Master uguale in P1 e P2"
+      "Piano a 2/3; stesso volume percepito in P1, P2, P3"
      ]
     ]
    },
@@ -261,51 +253,105 @@
     "rows": [
      [
       "Base",
-      "Copia di P1"
+      "Copia di P1, Timbre del piano MID"
      ],
      [
-      "Sample Synth A",
-      "Archi d'ensemble legato, microfono vicino: Symphobia (SymphStr … Cls) o OrchStrings Legato; per Burn prova lo Spitfire String Quintet se lo carichi"
+      "Synth A",
+      "Archi d'ensemble legato, microfono vicino (Symphobia «…Cls», in alternativa OrchStrings Legato); tutta la tastiera"
      ],
      [
       "Attack",
-      "ore 10: entrano un attimo dopo il piano, che fa l'attacco"
+      "ore 10–11: gli archi entrano dietro l'attacco del piano"
      ],
      [
       "Decay/Release",
-      "ore 1–2: piccola coda dopo il rilascio (a ore 12 = solo sustain)"
+      "ore 1: breve coda dopo il rilascio"
      ],
      [
       "Dynamics",
-      "1: archi quasi costanti, non seguono troppo il tocco"
+      "1"
      ],
      [
-      "Timbre",
-      "SOFT: meno alte, più veri e dietro al piano"
+      "Timbre (archi)",
+      "SOFT"
      ],
      [
       "Unison",
-      "OFF: con l'unison suonano più synth"
+      "OFF"
      ],
      [
       "Vibrato",
-      "OFF: c'è già nei campioni"
+      "OFF (già nei campioni)"
      ],
      [
       "Sustain (Shift+Timbre)",
-      "ON: tengono con il pedale insieme al piano"
+      "ON"
      ],
      [
       "Livello archi",
-      "Circa 6–10 dB sotto il piano (LED più basso di 2–3 tacche)"
+      "Circa 6–8 dB sotto il piano"
+     ],
+     [
+      "Pedale (se ce l'hai)",
+      "Ctrl Ped = Volume solo su Synth A"
      ],
      [
       "Reverb",
       "STAGE, DARK, Dry/Wet a ore 10"
+     ]
+    ]
+   },
+   {
+    "id": "P3",
+    "name": "P3 · Archi a sinistra, piano + archi a destra",
+    "rows": [
+     [
+      "Split",
+      "KB Split a C4 (Do centrale), X-Fade OFF"
      ],
      [
-      "Archi soli",
-      "Nello stesso programma spegni Piano Layer A: niente programma in più"
+      "Synth A",
+      "Stessi archi di P2, TUTTA la tastiera: la sinistra suona solo archi, la destra piano + archi"
+     ],
+     [
+      "Attack (archi)",
+      "ore 9–10: più pronti, perché a sinistra li suoni da soli"
+     ],
+     [
+      "Decay/Release",
+      "ore 1"
+     ],
+     [
+      "Dynamics (archi)",
+      "2: rispondono al tocco"
+     ],
+     [
+      "Timbre (archi)",
+      "normale (né Soft né Bright)"
+     ],
+     [
+      "Piano A",
+      "Solo UP (destra), Timbre MID, livello un po' sotto P1"
+     ],
+     [
+      "Synth B (facoltativo)",
+      "Gli stessi archi in versione «Amb» o un secondo ensemble, tutta la tastiera, molto basso: più corpo nelle ballad"
+     ],
+     [
+      "Livelli",
+      "Archi e piano alla pari"
+     ],
+     [
+      "Solo archi",
+      "Spegni Piano A (un tasto): orchestra su tutta la tastiera"
+     ],
+     [
+      "Pedale (se ce l'hai)",
+      "Ctrl Ped = Volume su Synth A"
+     ],
+     [
+      "Reverb",
+      "STAGE, DARK, Dry/Wet a ore 10"
      ]
     ]
    }
