@@ -20,7 +20,13 @@
    "g": "Maarten",
    "grid": "files/i-cant-stand-still-grid.enc",
    "stems": {
-    "mix": "files/i-cant-stand-still-mix.enc"
+    "mix": "files/i-cant-stand-still-mix.enc",
+    "bass": "files/i-cant-stand-still-bass.enc",
+    "drums": "files/i-cant-stand-still-drums.enc",
+    "guitar": "files/i-cant-stand-still-guitar.enc",
+    "other": "files/i-cant-stand-still-other.enc",
+    "piano": "files/i-cant-stand-still-piano.enc",
+    "vocals": "files/i-cant-stand-still-vocals.enc"
    }
   },
   {
