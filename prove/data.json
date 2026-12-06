@@ -17,6 +17,10 @@
     "other": "files/moving-too-fast-other.enc",
     "piano": "files/moving-too-fast-piano.enc",
     "vocals": "files/moving-too-fast-vocals.enc"
+   },
+   "nord": {
+    "p": "P1",
+    "t": "Piano protagonista (nel file suona per ~70% del pezzo), archi in secondo piano: P1 con Timbre MID."
    }
   },
   {
@@ -33,6 +37,10 @@
     "other": "files/i-cant-stand-still-other.enc",
     "piano": "files/i-cant-stand-still-piano.enc",
     "vocals": "files/i-cant-stand-still-vocals.enc"
+   },
+   "nord": {
+    "p": "P1",
+    "t": "Pop-rock anni '80 in crome pari: P1 con Timbre BRIGHT."
    }
   },
   {
@@ -49,6 +57,10 @@
     "other": "files/youll-be-in-my-heart-other.enc",
     "piano": "files/youll-be-in-my-heart-piano.enc",
     "vocals": "files/youll-be-in-my-heart-vocals.enc"
+   },
+   "nord": {
+    "p": "P2",
+    "t": "Nel file il piano quasi non c'è: portano chitarra e archi/orchestra. Intro ad archi soli (Piano A spento), poi P2 con piano leggero che fa il ritmo della chitarra."
    }
   },
   {
@@ -64,6 +76,10 @@
     "other": "files/ugly-in-this-ugly-world-other.enc",
     "piano": "files/ugly-in-this-ugly-world-piano.enc",
     "vocals": "files/ugly-in-this-ugly-world-vocals.enc"
+   },
+   "nord": {
+    "p": "P1",
+    "t": "Domina la chitarra (piano quasi assente nel file): P1 Timbre MID, comping leggero nel registro medio."
    }
   },
   {
@@ -80,6 +96,10 @@
     "other": "files/it-takes-two-other.enc",
     "piano": "files/it-takes-two-piano.enc",
     "vocals": "files/it-takes-two-vocals.enc"
+   },
+   "nord": {
+    "p": "P2",
+    "t": "Ballata anni '60: archi/fiati nel file per gran parte del pezzo. P2 con archi bassi a tappeto, piano in terzinato."
    }
   },
   {
@@ -96,13 +116,21 @@
     "other": "files/honey-honey-other.enc",
     "piano": "files/honey-honey-piano.enc",
     "vocals": "files/honey-honey-vocals.enc"
+   },
+   "nord": {
+    "p": "P1",
+    "t": "Chitarra acustica e band piene: P1 Timbre BRIGHT, parte ritmica."
    }
   },
   {
    "id": "la-loi-du-plus-fort",
    "t": "La loi du plus fort",
    "a": "",
-   "g": "Marika"
+   "g": "Marika",
+   "nord": {
+    "p": "P1",
+    "t": "Proposta provvisoria: senza base non ho potuto controllare la strumentazione."
+   }
   },
   {
    "id": "burn",
@@ -118,6 +146,10 @@
     "other": "files/burn-other.enc",
     "piano": "files/burn-piano.enc",
     "vocals": "files/burn-vocals.enc"
+   },
+   "nord": {
+    "p": "P2",
+    "t": "Piano + archi (quartetto) nel file. P2; se carichi lo Spitfire String Quintet usalo al posto degli archi d'ensemble."
    }
   },
   {
@@ -132,6 +164,10 @@
     "other": "files/resiste-other.enc",
     "piano": "files/resiste-piano.enc",
     "vocals": "files/resiste-vocals.enc"
+   },
+   "nord": {
+    "p": "P1",
+    "t": "Il piano guida tutto il pezzo (~80% nel file): P1 Timbre BRIGHT."
    }
   },
   {
@@ -147,7 +183,132 @@
     "other": "files/baby-one-more-time-other.enc",
     "piano": "files/baby-one-more-time-piano.enc",
     "vocals": "files/baby-one-more-time-vocals.enc"
+   },
+   "nord": {
+    "p": "P1",
+    "t": "Riff di piano in primo piano: P1 Timbre BRIGHT, Comp a ore 10."
    }
   }
- ]
+ ],
+ "nord": {
+  "intro": "Proposta da approvare. Due programmi per tutto il set; i valori delle manopole sono a ore (12 = metà corsa) e vanno rifiniti a orecchio sul tuo Nord.",
+  "programs": [
+   {
+    "id": "P1",
+    "name": "P1 · Piano pop",
+    "rows": [
+     [
+      "Piano A",
+      "Grand, il più chiaro tra quelli caricati, versione grande (Lrg/XL se c'è)"
+     ],
+     [
+      "Timbre",
+      "MID (BRIGHT per i pezzi più pop e forti)"
+     ],
+     [
+      "KB Touch",
+      "MEDIUM"
+     ],
+     [
+      "String Resonance",
+      "ON, livello basso nel menu Sound"
+     ],
+     [
+      "Pedal Noise",
+      "OFF"
+     ],
+     [
+      "Soft Release",
+      "OFF: in band il piano resta più definito"
+     ],
+     [
+      "Piano B / Sample Synth",
+      "OFF"
+     ],
+     [
+      "Amp/Comp",
+      "COMP, manopola a ore 9: tiene uniformi i picchi per il fonico"
+     ],
+     [
+      "EQ Bass (100 Hz)",
+      "−3 dB: lascia spazio al basso"
+     ],
+     [
+      "EQ Mid",
+      "−2 dB a ~400 Hz: toglie il fango"
+     ],
+     [
+      "EQ Treble (4 kHz)",
+      "+1/+2 dB"
+     ],
+     [
+      "Reverb",
+      "ROOM, DARK, Dry/Wet a ore 9: poco, il fonico aggiunge il suo"
+     ],
+     [
+      "Delay, Mod 1, Mod 2",
+      "OFF"
+     ],
+     [
+      "Livello",
+      "Piano a circa 2/3; Master uguale in P1 e P2"
+     ]
+    ]
+   },
+   {
+    "id": "P2",
+    "name": "P2 · Piano + archi",
+    "rows": [
+     [
+      "Base",
+      "Copia di P1"
+     ],
+     [
+      "Sample Synth A",
+      "Archi d'ensemble legato, microfono vicino: Symphobia (SymphStr … Cls) o OrchStrings Legato; per Burn prova lo Spitfire String Quintet se lo carichi"
+     ],
+     [
+      "Attack",
+      "ore 10: entrano un attimo dopo il piano, che fa l'attacco"
+     ],
+     [
+      "Decay/Release",
+      "ore 1–2: piccola coda dopo il rilascio (a ore 12 = solo sustain)"
+     ],
+     [
+      "Dynamics",
+      "1: archi quasi costanti, non seguono troppo il tocco"
+     ],
+     [
+      "Timbre",
+      "SOFT: meno alte, più veri e dietro al piano"
+     ],
+     [
+      "Unison",
+      "OFF: con l'unison suonano più synth"
+     ],
+     [
+      "Vibrato",
+      "OFF: c'è già nei campioni"
+     ],
+     [
+      "Sustain (Shift+Timbre)",
+      "ON: tengono con il pedale insieme al piano"
+     ],
+     [
+      "Livello archi",
+      "Circa 6–10 dB sotto il piano (LED più basso di 2–3 tacche)"
+     ],
+     [
+      "Reverb",
+      "STAGE, DARK, Dry/Wet a ore 10"
+     ],
+     [
+      "Archi soli",
+      "Nello stesso programma spegni Piano Layer A: niente programma in più"
+     ]
+    ]
+   }
+  ]
+ }
 }

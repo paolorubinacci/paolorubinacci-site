@@ -37,6 +37,17 @@ ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14
 .has{font:500 9px var(--sans);letter-spacing:.14em;color:var(--mute);white-space:nowrap}
 .has b{font-weight:600;color:var(--ink)}
 .gh{display:flex;align-items:center;gap:10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:26px 0 8px;border-bottom:2px solid var(--gc)!important}.gh::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--gc)}.gh span{margin-left:auto;color:var(--mute)}
+.nd{margin:14px 0 0;border:1px solid #2a2e3a;background:#161922}
+.nd summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:10px 12px}
+.nd summary::-webkit-details-marker{display:none}
+.nd summary b{font:700 11px var(--sans);letter-spacing:.14em;color:var(--acc);white-space:nowrap}
+.nd summary span{font-size:13px;color:var(--ink);flex:1}
+.nd summary i{font-style:normal;color:var(--mute);font-size:12px}
+.nd table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 4px}
+.nd td{padding:7px 12px;border-top:1px solid #232733;vertical-align:top}
+.nd td:first-child{color:var(--mute);width:38%;white-space:nowrap}
+.nd p{font-size:13px;color:var(--mute);padding:0 12px 10px}
+#nordall{padding:6px 0 4px}#nordall .nd{margin-top:10px}
 .empty{color:var(--mute);padding:28px 0;font-size:14px}
 /* song */
 .shead .ibtn{padding:8px 8px}.shead{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:12px}
@@ -112,8 +123,9 @@ input[type=range]{accent-color:#ff5a3c}
 <div id="list" class="wrap">
  <header class="top">
   <div class="brand"><h1><i class="rec"></i>Sala prove</h1><small>Paolo Rubinacci</small></div>
-  <div class="tools"><input id="q" type="search" placeholder="Cerca un brano" autocomplete="off"><button id="add">+ Brano</button></div>
+  <div class="tools"><input id="q" type="search" placeholder="Cerca un brano" autocomplete="off"><button id="nbtn">Nord</button><button id="add">+ Brano</button></div>
  </header>
+ <div id="nordall" class="hide"></div>
  <ol class="songs" id="songs"></ol>
 </div>
 
@@ -123,6 +135,7 @@ input[type=range]{accent-color:#ff5a3c}
   <div class="tt"><b id="sT"></b><span id="sA"></span></div>
   <button class="ibtn" id="dn">Fatto</button><button class="ibtn" id="full" aria-label="Schermo intero" style="font-size:17px;padding:5px 10px;letter-spacing:0">⤢</button>
  </div>
+ <div id="nordsong"></div>
  <div class="grid" id="grid"></div>
  <div id="abox"></div>
 </div>
@@ -212,6 +225,9 @@ const needsKey=()=>DATA.songs.some(s=>s.grid||s.stems);
 /* ---------- lista ---------- */
 const allSongs=()=>DATA.songs.concat(ST.local.map(s=>Object.assign({local:1},s)));
 let q='';
+const PROG=id=>((DATA.nord||{}).programs||[]).find(p=>p.id===id);
+const progHtml=(P,open,extra)=>`<details class="nd"${open?' open':''}><summary><b>${esc(P.id)}</b><span>${esc(P.name.replace(/^P\d · /,''))}${extra?' — '+esc(extra):''}</span><i>parametri</i></summary><table>${P.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></details>`;
+$('#nbtn').addEventListener('click',()=>{const b=$('#nordall');if(!b.classList.contains('hide')){b.classList.add('hide');return}const N=DATA.nord;if(!N)return;b.innerHTML=`<p class="load">${esc(N.intro)}</p>`+N.programs.map(P=>progHtml(P,false)).join('');b.classList.remove('hide')});
 const GC={Tutti:'#ff5a3c'},PAL=['#39d4c4','#ffc23d','#b48cff','#5aa9ff','#ff7ab6'];
 function gcol(g){if(!g)return 'var(--mute)';if(GC[g])return GC[g];const L=[...new Set(allSongs().map(s=>s.g).filter(x=>x&&!GC[x]))].sort();return PAL[L.indexOf(g)%PAL.length]}
 async function renderList(){
@@ -443,6 +459,7 @@ async function openSong(id){
  M.bpm=ST.bpm[s.id]||s.bpm||90;M.beats=ST.beats[s.id]||s.beats||4;
  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed','false'));
  history.pushState({s:id},'','#'+id);dnUI();
+ {const P=s.nord&&PROG(s.nord.p);$('#nordsong').innerHTML=P?`<details class="nd"><summary><b>NORD ${esc(P.id)}</b><span>${esc(s.nord.t)}</span><i>parametri</i></summary><table>${P.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table><p>Proposta da approvare.</p></details>`:''}
  await loadPdf(s);await loadAudio(s);
 }
 function closeSong(){stopAll();E.playing=false;if(M.on)mStop();CUR=null;PDF=null;$('#pl').classList.remove('on');$('#song').classList.add('hide');$('#list').classList.remove('hide');$('#fs').classList.remove('on');$('#fs').innerHTML='';document.body.style.overflow='';renderList()}
