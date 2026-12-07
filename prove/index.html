@@ -238,7 +238,7 @@ async function idbPut(k,v){const d=await db();return new Promise(ok=>{const t=d.
 async function idbDel(k){const d=await db();return new Promise(ok=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=()=>ok()})}
 /* ---------- sincronizzazione tra dispositivi (repo GitHub privato, tutto criptato) ---------- */
 var SY={on:false,tok:'',repo:'',run:null,again:false,t:null,q:[],qrun:false,status:''};
-const SK=['done','secs','bpm','beats','takes','lat','blobs'],SW=['local','recMode'],SNAP=LS+'-snap';
+const SK=['done','secs','bpm','beats','takes','lat','blobs','len'],SW=['local','recMode'],SNAP=LS+'-snap';
 function flat(st){const o={};SK.forEach(k=>{const v=st[k];if(v&&typeof v==='object')for(const s in v)if(v[s]!==undefined)o[k+'/'+s]=JSON.stringify(v[s])});SW.forEach(k=>{if(st[k]!==undefined)o[k]=JSON.stringify(st[k])});return o}
 function unflat(st,o){SK.forEach(k=>st[k]={});SW.forEach(k=>delete st[k]);for(const p in o){const v=JSON.parse(o[p]),i=p.indexOf('/');if(i<0)st[p]=v;else st[p.slice(0,i)][p.slice(i+1)]=v}if(!st.local)st.local=[]}
 function stamp(){let snap=null;try{snap=JSON.parse(localStorage.getItem(SNAP)||'null')}catch(e){}
