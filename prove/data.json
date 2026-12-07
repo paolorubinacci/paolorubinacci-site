@@ -229,6 +229,15 @@
    "nord": {
     "p": "P1",
     "t": "Provvisorio, senza base: versione Ronson/Winehouse con fiati, chitarre e archi nel mix. Tu fai il piano, ritmico."
+   },
+   "stems": {
+    "mix": "files/valerie-mix.enc",
+    "bass": "files/valerie-bass.enc",
+    "drums": "files/valerie-drums.enc",
+    "guitar": "files/valerie-guitar.enc",
+    "other": "files/valerie-other.enc",
+    "piano": "files/valerie-piano.enc",
+    "vocals": "files/valerie-vocals.enc"
    }
   },
   {
@@ -259,6 +268,15 @@
    "nord": {
     "p": "P3",
     "t": "Provvisorio, senza base: nell'originale gli archi fanno note corte ripetute. A sinistra staccato (Attack tutto a sinistra), piano a destra. Brano forte: margine col tocco."
+   },
+   "stems": {
+    "mix": "files/firework-mix.enc",
+    "bass": "files/firework-bass.enc",
+    "drums": "files/firework-drums.enc",
+    "guitar": "files/firework-guitar.enc",
+    "other": "files/firework-other.enc",
+    "piano": "files/firework-piano.enc",
+    "vocals": "files/firework-vocals.enc"
    }
   },
   {
@@ -289,6 +307,15 @@
    "nord": {
     "p": "P2",
     "t": "Provvisorio, senza base: piano (glissato iniziale) e archi. Il brano che chiede di più: tocco pieno nei ritornelli, avvisa il fonico."
+   },
+   "stems": {
+    "mix": "files/dancing-queen-mix.enc",
+    "bass": "files/dancing-queen-bass.enc",
+    "drums": "files/dancing-queen-drums.enc",
+    "guitar": "files/dancing-queen-guitar.enc",
+    "other": "files/dancing-queen-other.enc",
+    "piano": "files/dancing-queen-piano.enc",
+    "vocals": "files/dancing-queen-vocals.enc"
    }
   },
   {
@@ -303,7 +330,7 @@
   }
  ],
  "nord": {
-  "intro": "Proposta v3, da provare. 4 programmi per tutti i 20 brani, nei posti A:11–A:14: stesso piano e stessi archi ovunque, volumi livellati sul piano di P1. In diretta: tasto programma e tasti strato (Synth A per gli archi). Pedale di volume solo in P2 e solo in La loi du plus fort; negli altri brani resta fermo, tutto giù (= LEVEL salvato, che fa da tetto). Tutorial completo: paolorubinacci.com/prove/nord/",
+  "intro": "Proposta v3, da provare. 4 programmi per tutti i 20 brani, nei posti A:11–A:14: stesso piano e stessi archi ovunque, volumi livellati sul piano di P1. In diretta: tasto programma e tasti strato (Synth A per gli archi). Pedale di volume solo in P2 e solo in La loi du plus fort; negli altri brani resta fermo, tutto giù (= LEVEL salvato, che fa da tetto). Livelli numero per numero e sustain sugli archi: capitoli 7 e 8 del tutorial. Tutorial completo: paolorubinacci.com/prove/nord/",
   "programs": [
    {
     "id": "P1",
@@ -343,7 +370,7 @@
      ],
      [
       "Livello",
-      "Piano A a circa 2/3: riferimento per tutti"
+      "Piano A ore 2 = riferimento (picchi −12 dB sulla H6) · Synth A ore 11 · Synth B ore 1:30"
      ]
     ]
    },
@@ -357,7 +384,7 @@
      ],
      [
       "Piano A",
-      "Timbre MID, livello un po' sotto P1"
+      "Timbre MID, livello ore 1:30"
      ],
      [
       "Synth A: archi",
@@ -365,7 +392,7 @@
      ],
      [
       "Pedale (solo P2)",
-      "Shift+Dynamics: pedale sui synth. A riposo tutto giù = LEVEL salvato (tetto). Usato solo in La loi du plus fort"
+      "Shift+Dynamics: pedale sui synth. Tutto giù = LEVEL salvato (ore 11:30) = tetto. Solo La loi du plus fort, solo per l'entrata degli archi alle 0:30"
      ],
      [
       "Reverb",
@@ -374,6 +401,14 @@
      [
       "In diretta",
       "Tasto Synth A per far entrare o uscire gli archi; tasto Piano A per il piano"
+     ],
+     [
+      "Livelli",
+      "Piano ore 1:30 · archi ore 11:30 (6–8 dB sotto il piano) · insieme −12 dB come P1"
+     ],
+     [
+      "Sustain",
+      "ON, ma cambia il pedale a ogni cambio d'accordo"
      ]
     ]
    },
@@ -399,7 +434,7 @@
      ],
      [
       "Livelli",
-      "Archi e piano alla pari"
+      "Piano destra ore 2 (−12 dB) · archi sinistra ore 1 (−14 dB) · Synth B ore 10:30"
      ],
      [
       "Pedale",
@@ -408,6 +443,10 @@
      [
       "Reverb",
       "STAGE, DARK, Dry/Wet a ore 10"
+     ],
+     [
+      "Sustain",
+      "OFF sugli archi: leghi con le dita, il pedale serve al piano"
      ]
     ]
    },
@@ -437,7 +476,7 @@
      ],
      [
       "Livello",
-      "Archi alla stessa altezza percepita del piano di P1"
+      "Archi ore 1:30 (−14 dB) · Piano A pronto ore 11"
      ]
     ]
    }
