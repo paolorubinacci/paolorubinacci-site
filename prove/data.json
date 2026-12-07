@@ -228,7 +228,7 @@
    "g": "Esther",
    "nord": {
     "p": "P1",
-    "t": "Provvisorio, senza base: versione Ronson/Winehouse con fiati, chitarre e archi nel mix. Tu fai il piano, ritmico."
+    "t": "Verificato sulla base: il piano quasi non c'è, portano basso, batteria e fiati (traccia «Altro», da 0:30). Tu fai il piano ritmico sopra; synth spenti."
    },
    "stems": {
     "mix": "files/valerie-mix.enc",
@@ -263,11 +263,11 @@
   {
    "id": "firework",
    "t": "Firework",
-   "a": "Katy Perry",
+   "a": "Moulin Rouge",
    "g": "Marika",
    "nord": {
-    "p": "P3",
-    "t": "Provvisorio, senza base: nell'originale gli archi fanno note corte ripetute. A sinistra staccato (Attack tutto a sinistra), piano a destra. Brano forte: margine col tocco."
+    "p": "P2",
+    "t": "Verificato sulla base (versione Moulin Rouge): il piano porta da solo il primo minuto e mezzo, gli archi entrano verso 1:40 con la band. Synth A spento all'inizio, lo accendi lì. Finale forte: margine col tocco."
    },
    "stems": {
     "mix": "files/firework-mix.enc",
@@ -306,7 +306,7 @@
    "g": "Tutti",
    "nord": {
     "p": "P2",
-    "t": "Provvisorio, senza base: piano (glissato iniziale) e archi. Il brano che chiede di più: tocco pieno nei ritornelli, avvisa il fonico."
+    "t": "Verificato sulla base: piano nel glissato iniziale, a tratti e pieno nell'ultimo minuto; archi quasi sempre. Synth A acceso. Tocco pieno nei ritornelli, mai sopra il tetto; avvisa il fonico."
    },
    "stems": {
     "mix": "files/dancing-queen-mix.enc",
