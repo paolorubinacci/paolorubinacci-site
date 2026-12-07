@@ -256,7 +256,7 @@ const ghErr=r=>{const e=new Error('gh '+r.status);e.status=r.status;return e};
 async function ghMeta(p){const r=await GH(p);if(r.status===404){if(!SY.ok){const t=await fetch('https://api.github.com/repos/'+SY.repo,{cache:'no-store',headers:{Authorization:'Bearer '+SY.tok}});if(!t.ok)throw ghErr(t);SY.ok=1}return null}if(!r.ok)throw ghErr(r);SY.ok=1;return r.json()}
 async function ghRaw(p){const r=await GH(p,{headers:{Accept:'application/vnd.github.raw'}});if(r.status===404)return null;if(!r.ok)throw new Error('gh '+r.status);return new Uint8Array(await r.arrayBuffer())}
 async function ghPut(p,u8,sha){const r=await GH(p,{method:'PUT',body:JSON.stringify({message:'sync',content:b64e(u8),sha:sha||undefined})});if(!r.ok){const e=new Error('put '+r.status);e.status=r.status;throw e}return (await r.json()).content.sha}
-async function ghDel(p){const m=await ghMeta(p).catch(()=>null);if(!m)return;await GH(p,{method:'DELETE',body:JSON.stringify({message:'sync',sha:m.sha})})}
+async function ghDel(p){const m=await ghMeta(p).catch(()=>null);if(!m)return;let n=0;if(m.size<64){try{const h=new TextDecoder().decode(await ghRaw(p));if(h.startsWith('PARTS:'))n=+h.split(':')[1]}catch(e){}}await GH(p,{method:'DELETE',body:JSON.stringify({message:'sync',sha:m.sha})});for(let i=0;i<n;i++)await ghDel(p+'.'+i)}
 function synUI(){const e=$('#syn');if(!e)return;if(!SY.on&&DATA&&DATA.sync&&!KEY){e.innerHTML='<button id="synpw">☁ Inserisci la password per sincronizzare</button>';return}e.textContent=SY.status||(SY.on?'☁ Sincronizzo…':'')}
 async function syncInit(){
  if(SY.on||!KEY||!DATA.sync)return;
@@ -295,12 +295,18 @@ function unpack(u){const n=new DataView(u.buffer,u.byteOffset).getUint32(0),h=JS
 function upQ(k){if(!SY.q.includes(k))SY.q.push(k);upRun()}
 async function upRun(){if(SY.qrun)return;SY.qrun=true;
  while(SY.q.length){const k=SY.q[0];try{const v=await idbGet(k);if(v){SY.status='☁ Carico i file sugli altri dispositivi…';synUI();const e=await enc(await pack(v));let sha=null;
-   try{await ghPut(bpath(k),e)}catch(x){if(x.status!==422&&x.status!==409)throw x;sha=(await ghMeta(bpath(k))||{}).sha;await ghPut(bpath(k),e,sha)}
-   (ST.blobs=ST.blobs||{})[k]={t:Date.now(),n:e.length};save()}SY.q.shift()}catch(x){console.warn(x);SY.status='☁ Un file non è stato caricato: riprovo più tardi';synUI();break}}
- SY.qrun=false;if(SY.q.length)setTimeout(upRun,30000)}
+   await putBig(bpath(k),e);
+   (ST.blobs=ST.blobs||{})[k]={t:Date.now(),n:e.length};save()}SY.q.shift();SY.fail=0}catch(x){console.warn(x);SY.fail=(SY.fail||0)+1;SY.status='☁ '+fname(k)+' non ancora caricato ('+(x.status||x.message||'rete')+'): riprovo tra poco';synUI();break}}
+ if(!SY.q.length&&SY.status.includes('Carico')){SY.status='☁ Sincronizzato '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});synUI()}
+ SY.qrun=false;if(SY.q.length)setTimeout(upRun,Math.min(120000,10000*(SY.fail||1)))}
+function fname(k){const[id,t]=k.split(':');const s=allSongs().find(x=>x.id===id);return (t==='take'?'La registrazione di ':t==='grid'?'La griglia di ':'La base di ')+(s?s.t:id)}
+const PART=3*1024*1024;
+async function putOne(p,u){try{return await ghPut(p,u)}catch(x){if(x.status!==422&&x.status!==409)throw x;const m=await ghMeta(p);return ghPut(p,u,m&&m.sha)}}
+async function putBig(p,e){if(e.length<=PART)return putOne(p,e);const n=Math.ceil(e.length/PART);for(let i=0;i<n;i++){SY.status='☁ Carico i file sugli altri dispositivi… '+Math.round(i/n*100)+'%';synUI();await putOne(p+'.'+i,e.subarray(i*PART,(i+1)*PART))}return putOne(p,new TextEncoder().encode('PARTS:'+n+':'))}
+async function getBig(p){const u=await ghRaw(p);if(!u)return null;const h=new TextDecoder().decode(u.subarray(0,12));if(!h.startsWith('PARTS:'))return u;const n=+h.split(':')[1],L=[];let t=0;for(let i=0;i<n;i++){const x=await ghRaw(p+'.'+i);if(!x)return null;L.push(x);t+=x.length}const o=new Uint8Array(t);let q=0;L.forEach(x=>{o.set(x,q);q+=x.length});return o}
 const syncKey=k=>/:(grid|audio|take:)/.test(k);
 async function dget(k){let v=await idbGet(k);if(v||!SY.on||!syncKey(k)||!(ST.blobs||{})[k])return v;
- try{const u=await ghRaw(bpath(k));if(!u)return null;v=unpack(new Uint8Array(await dec(u.buffer)));await idbPut(k,v);return v}catch(e){console.warn(e);return null}}
+ try{const u=await getBig(bpath(k));if(!u)return null;v=unpack(new Uint8Array(await dec(u.buffer)));await idbPut(k,v);return v}catch(e){console.warn(e);return null}}
 const dhas=async k=>!!(ST.blobs||{})[k]||!!(await idbGet(k));
 async function dput(k,v){await idbPut(k,v);if(SY.on&&syncKey(k))upQ(k)}
 async function ddel(k){await idbDel(k);if(SY.on&&syncKey(k)&&(ST.blobs||{})[k]){delete ST.blobs[k];save();ghDel(bpath(k)).catch(()=>{})}}
