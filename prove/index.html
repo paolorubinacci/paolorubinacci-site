@@ -149,9 +149,48 @@ input[type=range]{accent-color:#ff5a3c}
 #ask small{display:block;font:600 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--barM);margin-bottom:8px}
 #ask p{font:600 18px/1.3 var(--sans);color:var(--barT)}#ask p span{display:block;font:400 13px/1.4 var(--sans);color:var(--barM);margin-top:6px}
 #ask .bt{display:flex;gap:10px;margin-top:18px}#ask .bt button{flex:1;padding:14px;font:700 14px var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid #3a3f4d;color:var(--barT)}#ask .bt button.y{background:var(--acc);border-color:var(--acc);color:#fff}
+
+#cb{position:sticky;top:0;z-index:25;background:#0b0d12;border-bottom:1px solid var(--rule);padding:calc(env(safe-area-inset-top,0px) + 8px) 0 8px;cursor:pointer}
+#cb .wrap{display:flex;align-items:center;gap:14px;font:500 14px var(--sans)}
+#cb .s{font:700 20px var(--sans);font-variant-numeric:tabular-nums;min-width:86px}
+#cb .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cb .n small{display:block;font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+#cb .t{font:600 18px var(--sans);font-variant-numeric:tabular-nums}
+.ok{color:#3ddc84}.ko{color:var(--hot)}
+#cp{position:fixed;inset:0;z-index:40;background:var(--paper);overflow:auto;-webkit-overflow-scrolling:touch;display:none;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 calc(40px + var(--safe))}
+#cp.on{display:block}
+#cp .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:10px}
+#cp .hd b{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+#cp .x{font-size:22px;padding:6px 12px;min-width:48px;min-height:44px}
+#cp .lab{font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:22px}
+#cp .big{font:700 60px/1 var(--sans);font-variant-numeric:tabular-nums;margin-top:6px}
+#cp .nt{color:var(--mute);margin-top:6px}
+#cp .two{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:22px}
+#cp .two div{padding:12px 0}#cp .two div+div{border-left:1px solid var(--rule);padding-left:16px}
+#cp .two small{display:block;font:500 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+#cp .two b{font:600 26px var(--sans);font-variant-numeric:tabular-nums}
+#cp .cs{font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-top:22px}
+#cp h3{font:700 28px var(--sans);margin-top:4px}
+#cp .pv{color:var(--mute)}
+#cp .tm{font:700 50px var(--sans);font-variant-numeric:tabular-nums;margin-top:10px}
+#cp .br{height:5px;background:var(--rule);margin:10px 0 18px}#cp .br i{display:block;height:100%;background:var(--acc)}
+#cp .bt{display:flex;gap:10px}
+#cp .bt button{min-height:60px;padding:0 16px;font:600 17px var(--sans)}
+#cp #cF{flex:1;background:#3ddc84;color:#06210f;font-size:21px;font-weight:700}
+#cp #cO{border:1px solid var(--ink)}
+#cp #cU{border:1px solid var(--rule);color:var(--mute)}
+#cp .hint{color:var(--mute);margin-top:12px;font-size:14px}
+#cp ol{list-style:none;margin-top:26px;border-top:1px solid var(--rule)}
+#cp li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+#cp li .h{color:var(--mute);font-variant-numeric:tabular-nums}#cp li .d{font-variant-numeric:tabular-nums;font-size:14px}
+#cp li.dn{color:var(--mute)}#cp li.dn .m{text-decoration:line-through}#cp li.cu{color:var(--acc);font-weight:600}
+#cp li.gh{display:block;border:0;padding-top:18px;font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+@media (min-width:900px){#cp .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}#cp ol{margin-top:22px}}
 </style>
 </head>
 <body>
+<div id="cb" class="hide"><div class="wrap"><span class="s" id="cbS">0:00</span><span class="n"><small id="cbL">Crono</small><span id="cbN"></span></span><span class="t" id="cbT"></span></div></div>
+<div id="cp"><div class="wrap"><div class="hd"><b>Crono prove · lunedì 7/12</b><button class="x" id="cX" aria-label="Chiudi">✕</button></div><div class="cols"><section><div class="lab">Tempo guadagnato</div><div class="big" id="cS"></div><div class="nt" id="cSn"></div><div class="two"><div><small>Ti resta fino alle 00:00</small><b id="cL"></b></div><div><small>A letto, se continui così</small><b id="cB"></b></div></div><div id="cNow"><div class="cs" id="cC"></div><h3 id="cN"></h3><div class="pv" id="cP"></div><div class="tm" id="cT"></div><div class="br"><i id="cBar"></i></div><div class="bt"><button id="cF">Fatto ✓</button><button id="cO">Apri</button><button id="cU">Annulla</button></div><div class="hint" id="cH"></div></div></section><ol id="cList"></ol></div></div></div>
 <div id="list" class="wrap">
  <header class="top">
   <div class="brand"><h1><i class="rec"></i>Sala prove</h1><small>Paolo Rubinacci</small></div>
@@ -808,6 +847,68 @@ window.addEventListener('pageshow',e=>{if(e.persisted){lastData=0;refreshData()}
  try{await migGood()}catch(e){}
  await renderList();synUI();if(DATA.sync&&!KEY){await askPw();synUI()}
  const h=decodeURIComponent(location.hash.slice(1));if(h&&allSongs().some(s=>s.id===h))openSong(h);
+})();
+
+/* ---------- Crono prove: lunedì 7/12 (segue i «Fatto» dei brani) ---------- */
+(()=>{
+const START=new Date('2026-12-07T16:20:00+01:00').getTime(),BED=new Date('2026-12-08T00:00:00+01:00').getTime(),UNTIL=new Date('2026-12-08T09:00:00+01:00').getTime(),M=60000;
+if(Date.now()>UNTIL)return;
+const R1=['burn','la-loi-du-plus-fort','honey-honey','thats-life','when-will-my-life-begin','mamma-mia','dancing-queen','firework','part-of-your-world','hopelessly-devoted-to-you','valerie','i-wanna-dance-with-somebody'];
+const R2=[...R1,'moving-too-fast','i-cant-stand-still','youll-be-in-my-heart','ugly-in-this-ugly-world','it-takes-two','resiste','baby-one-more-time'];
+const S=[];const add=(sec,n,min,id,r)=>S.push({k:(r?r+':':'')+(id||n),sec,n,d:min*M,id,r});
+add('Ripartenza','In piedi e pasto veloce',25);
+R1.forEach((id,i)=>add(i<2?'Metronomo':'Ripasso',null,i<2?30:15,id,1));
+add('Pausa','Cena',30);
+add('Programmi Nord','Controllo del pedale',5);add('Programmi Nord','Scelta di piano e archi',10);add('Programmi Nord','I 4 programmi',35);add('Programmi Nord','Livelli con la H6 (cap. 7)',40);
+R2.forEach(id=>add('Secondo giro · una take',null,90/R2.length,id,2));
+let a=START;S.forEach(x=>{x.ps=a;a+=x.d;x.pe=a});
+const PEND=a;
+const nm=x=>x.n||((allSongs().find(s=>s.id===x.id)||{}).t)||x.id;
+const C=()=>{ST.crono=ST.crono||{t:{},cl:{}};ST.crono.t=ST.crono.t||{};ST.crono.cl=ST.crono.cl||{};return ST.crono};
+const hm=t=>new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
+const ms=v=>{const s=Math.round(Math.abs(v)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0')};
+const mn=v=>{const m=Math.round(Math.abs(v)/M);return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'};
+const curI=()=>S.findIndex(x=>!C().t[x.k]);
+function newRound(r){const c=C();if(c.cl[r])return;c.cl[r]=1;ST.done=ST.done||{};(r===1?R2:R2).forEach(id=>{delete ST.done[id]});save();renderList()}
+function syncDone(){const c=C(),r=c.cl[2]?2:c.cl[1]?1:0;if(!r)return;let ch=0;
+ S.forEach(x=>{if(x.r!==r)return;const d=!!(ST.done||{})[x.id];if(d&&!c.t[x.k]){c.t[x.k]=Date.now();ch=1}else if(!d&&c.t[x.k]){delete c.t[x.k];ch=1}});if(ch)save()}
+function tick(){
+ const c=C();let i=curI();
+ if(i>=0&&S[i].r&&!c.cl[S[i].r])newRound(S[i].r);
+ syncDone();i=curI();
+ const now=Date.now(),ts=Object.values(c.t),last=ts.length?Math.max(...ts):START;
+ let end;
+ if(i<0)end=last;else{const cs=Math.max(last,START);end=Math.max(now,cs+S[i].d)+S.reduce((t,x,k)=>k!==i&&!c.t[x.k]?t+x.d:t,0)}
+ const sal=PEND-end,sg=(sal>=0?'+':'−')+ms(sal),cl=sal>=0?'ok':'ko';
+ $('#cb').classList.remove('hide');
+ $('#cbS').textContent=sg;$('#cbS').className='s '+cl;
+ $('#cS').textContent=sg;$('#cS').className='big '+cl;
+ $('#cSn').textContent=sal>=30000?'Sei in anticipo sul programma. Tienilo.':sal<=-30000?'Sei indietro: stringi il passo in corso.':'Sei in linea col programma.';
+ $('#cL').textContent=mn(Math.max(0,BED-now));$('#cB').textContent=hm(end);
+ if(i<0){$('#cbL').textContent='Crono';$('#cbN').textContent='Tutto fatto: a letto';$('#cbT').textContent='';$('#cNow').classList.add('hide')}
+ else{const x=S[i],cs=Math.max(last,START),el=now-cs,rem=x.d-el;
+  $('#cNow').classList.remove('hide');
+  $('#cbL').textContent=x.sec+' · '+(i+1)+'/'+S.length;$('#cbN').textContent=nm(x);
+  $('#cbT').textContent=(rem<0?'+':'')+ms(rem);$('#cbT').className='t'+(rem<0?' ko':'');
+  $('#cC').textContent='Adesso · '+x.sec+' · '+(i+1)+'/'+S.length;$('#cN').textContent=nm(x);
+  $('#cP').textContent='Previsto '+hm(x.ps)+'–'+hm(x.pe)+' · '+mn(x.d);
+  $('#cT').textContent=(rem<0?'+':'')+ms(rem);$('#cT').className='tm'+(rem<0?' ko':'');
+  $('#cBar').style.width=Math.min(100,Math.max(0,el/x.d*100))+'%';
+  $('#cO').classList.toggle('hide',!x.id);
+  const nx=S[i+1];$('#cH').innerHTML=(x.id?'Il «Fatto» che metti sul brano conta anche qui. ':'')+(nx?'Dopo: <b>'+esc(nm(nx))+'</b>':'Ultimo passo, poi a letto.');}
+ if($('#cp').classList.contains('on')){let h='',ls='';
+  S.forEach((x,k)=>{if(x.sec!==ls){h+='<li class="gh">'+esc(x.sec)+'</li>';ls=x.sec}const t=c.t[x.k];let d;
+   if(t){const df=x.pe-t;d='<span class="d '+(df>=0?'ok':'ko')+'">'+(df>=0?'+':'−')+mn(df)+'</span>'}else d='<span class="d">'+mn(x.d)+'</span>';
+   h+='<li class="'+(t?'dn':k===i?'cu':'')+'"><span class="h">'+hm(x.ps)+'</span><span class="m">'+esc(nm(x))+'</span>'+d+'</li>'});
+  $('#cList').innerHTML=h}
+}
+$('#cb').addEventListener('click',()=>{$('#cp').classList.add('on');tick()});
+$('#cX').addEventListener('click',()=>$('#cp').classList.remove('on'));
+$('#cF').addEventListener('click',()=>{const i=curI();if(i<0)return;const x=S[i];
+ if(x.id){ST.done=ST.done||{};ST.done[x.id]=1;C().t[x.k]=Date.now();save();renderList();goodTake(x.id)}else{C().t[x.k]=Date.now();save()}tick()});
+$('#cU').addEventListener('click',()=>{const c=C(),done=S.filter(x=>c.t[x.k]);if(!done.length)return;const x=done.reduce((p,q)=>c.t[q.k]>c.t[p.k]?q:p);delete c.t[x.k];if(x.id&&ST.done)delete ST.done[x.id];save();renderList();tick()});
+$('#cO').addEventListener('click',()=>{const i=curI();if(i<0||!S[i].id)return;$('#cp').classList.remove('on');openSong(S[i].id)});
+setInterval(tick,1000);setTimeout(tick,600);
 })();
 })();
 </script>
