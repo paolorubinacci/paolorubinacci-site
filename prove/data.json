@@ -287,6 +287,9 @@
    "nord": {
     "p": "P2",
     "t": "Provvisorio, senza base: brano allegro con chitarra e orchestra. Piano leggero e ritmico, archi bassi."
+   },
+   "stems": {
+    "mix": "files/when-will-my-life-begin-mix.enc"
    }
   },
   {
