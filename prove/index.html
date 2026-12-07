@@ -90,6 +90,7 @@ ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14
 .take{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #2a2e3a;font-size:13px}.take b{flex:1;font-weight:500}.take b small{color:var(--barM);margin-left:6px;font-weight:400}.take.cur b{color:#ff7a66}
 .lat{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin:4px 0}.lat small{color:var(--barM);font-weight:400}
 .mectl{border-top:1px solid #2a2e3a;border-bottom:1px solid #2a2e3a;padding:6px 0;margin:6px 0}.mectl .row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}.mectl .row>span{width:62px;color:var(--barM)}.mectl input{flex:1;min-width:60px}.mectl .nd{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.syn{font-size:11px;color:#8a90a0;letter-spacing:.04em;margin:18px 0 0;min-height:14px}
 .prog{height:3px;background:#2a2e3a;margin:6px 0}.prog i{display:block;height:100%;background:var(--acc);width:0}
 .panel{display:none;border-top:1px solid #2a2e3a;margin-top:6px;padding-top:10px;max-height:46vh;overflow:auto}
 .panel.on{display:block}
@@ -157,6 +158,7 @@ input[type=range]{accent-color:#ff5a3c}
  </header>
  <div id="nordall" class="hide"></div>
  <ol class="songs" id="songs"></ol>
+ <p class="syn" id="syn"></p>
 </div>
 
 <div id="song" class="wrap hide">
@@ -225,27 +227,93 @@ const fmt=s=>{s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor(s
 const LS='saladiprove-v1';
 let ST={local:[],secs:{},bpm:{},beats:{},pw:'',done:{}};
 try{Object.assign(ST,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 
 /* ---------- storage (file caricati dal telefono) ---------- */
 let dbp=null;
 function db(){if(!dbp)dbp=new Promise((ok,ko)=>{const r=indexedDB.open('saladiprove',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});return dbp}
-async function dget(k){const d=await db();return new Promise(ok=>{const r=d.transaction('f').objectStore('f').get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}
-async function dput(k,v){const d=await db();return new Promise(ok=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>ok()})}
-async function ddel(k){const d=await db();return new Promise(ok=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=()=>ok()})}
+async function idbGet(k){const d=await db();return new Promise(ok=>{const r=d.transaction('f').objectStore('f').get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}
+async function idbPut(k,v){const d=await db();return new Promise(ok=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>ok()})}
+async function idbDel(k){const d=await db();return new Promise(ok=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=()=>ok()})}
+/* ---------- sincronizzazione tra dispositivi (repo GitHub privato, tutto criptato) ---------- */
+var SY={on:false,tok:'',repo:'',run:null,again:false,t:null,q:[],qrun:false,status:''};
+const SK=['done','secs','bpm','beats','takes','lat','blobs'],SW=['local','recMode'],SNAP=LS+'-snap';
+function flat(st){const o={};SK.forEach(k=>{const v=st[k];if(v&&typeof v==='object')for(const s in v)if(v[s]!==undefined)o[k+'/'+s]=JSON.stringify(v[s])});SW.forEach(k=>{if(st[k]!==undefined)o[k]=JSON.stringify(st[k])});return o}
+function unflat(st,o){SK.forEach(k=>st[k]={});SW.forEach(k=>delete st[k]);for(const p in o){const v=JSON.parse(o[p]),i=p.indexOf('/');if(i<0)st[p]=v;else st[p.slice(0,i)][p.slice(i+1)]=v}if(!st.local)st.local=[]}
+function stamp(){let snap=null;try{snap=JSON.parse(localStorage.getItem(SNAP)||'null')}catch(e){}
+ const now=Date.now(),cur=flat(ST),m=ST._m=ST._m||{};
+ if(!snap){for(const p in cur)if(!m[p])m[p]=1}
+ else{for(const p in cur)if(cur[p]!==snap[p])m[p]=now;for(const p in snap)if(!(p in cur))m[p]=now}
+ try{localStorage.setItem(SNAP,JSON.stringify(cur))}catch(e){}}
+function save(){try{if(SY.on)stamp();localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}if(SY.on){clearTimeout(SY.t);SY.t=setTimeout(sync,1500)}}
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+async function enc(u8){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,u8)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o}
+function GH(p,o={}){return fetch('https://api.github.com/repos/'+SY.repo+'/contents/'+p,Object.assign({cache:'no-store'},o,{headers:Object.assign({Authorization:'Bearer '+SY.tok,Accept:'application/vnd.github+json'},o.headers||{})}))}
+async function ghMeta(p){const r=await GH(p);if(r.status===404)return null;if(!r.ok)throw new Error('gh '+r.status);return r.json()}
+async function ghRaw(p){const r=await GH(p,{headers:{Accept:'application/vnd.github.raw'}});if(r.status===404)return null;if(!r.ok)throw new Error('gh '+r.status);return new Uint8Array(await r.arrayBuffer())}
+async function ghPut(p,u8,sha){const r=await GH(p,{method:'PUT',body:JSON.stringify({message:'sync',content:b64e(u8),sha:sha||undefined})});if(!r.ok){const e=new Error('put '+r.status);e.status=r.status;throw e}return (await r.json()).content.sha}
+async function ghDel(p){const m=await ghMeta(p).catch(()=>null);if(!m)return;await GH(p,{method:'DELETE',body:JSON.stringify({message:'sync',sha:m.sha})})}
+function synUI(){const e=$('#syn');if(e)e.textContent=SY.status}
+async function syncInit(){
+ if(SY.on||!KEY||!DATA.sync)return;
+ try{const j=JSON.parse(new TextDecoder().decode(await dec(b64d(DATA.sync).buffer)));SY.tok=j.tok;SY.repo=j.repo;SY.on=true}catch(e){return}
+ stamp();await sync();
+ // file già registrati o caricati su questo telefono prima della sincronizzazione
+ try{const d=await db(),keys=await new Promise(ok=>{const r=d.transaction('f').objectStore('f').getAllKeys();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([])});
+  keys.filter(k=>/:(grid|audio|take:)/.test(k)&&!(ST.blobs||{})[k]).forEach(k=>upQ(k))}catch(e){}
+ setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
+}
+async function sync(){
+ if(!SY.on)return;if(SY.run){SY.again=true;return SY.run}
+ SY.run=(async()=>{for(let n=0;n<3;n++){try{
+  stamp();const meta=await ghMeta('state.enc');let R={m:{},d:{}};
+  if(meta&&meta.content)R=JSON.parse(new TextDecoder().decode(await dec(b64d(meta.content).buffer)));
+  else if(meta)R=JSON.parse(new TextDecoder().decode(await dec((await ghRaw('state.enc')).buffer)));
+  const L=flat(ST),Lm=ST._m||{},M={},D={},P=new Set([...Object.keys(L),...Object.keys(Lm),...Object.keys(R.d),...Object.keys(R.m)]);
+  P.forEach(p=>{const lt=Lm[p]||0,rt=R.m[p]||0;if(rt>lt){M[p]=rt;if(p in R.d)D[p]=R.d[p]}else{M[p]=lt||rt;if(p in L)D[p]=L[p];else if(!lt&&p in R.d)D[p]=R.d[p]}});
+  const localChanged=JSON.stringify(D)!==JSON.stringify(L),remoteChanged=JSON.stringify(D)!==JSON.stringify(R.d)||JSON.stringify(M)!==JSON.stringify(R.m);
+  if(localChanged){unflat(ST,D);ST._m=M;try{localStorage.setItem(SNAP,JSON.stringify(D));localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}syncApplied()}else{ST._m=M;try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
+  if(remoteChanged)await ghPut('state.enc',await enc(new TextEncoder().encode(JSON.stringify({m:M,d:D}))),meta&&meta.sha);
+  SY.status='☁ Sincronizzato '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});synUI();break
+ }catch(e){if(e.status===409||e.status===422)continue;SY.status='☁ Sincronizzazione non riuscita: riprovo più tardi';synUI();console.warn(e);break}}
+ SY.run=null;if(SY.again){SY.again=false;sync()}})();
+ return SY.run}
+function syncApplied(){renderList();if(!CUR)return;const s=allSongs().find(x=>x.id===CUR.id);if(s)CUR=s;dnUI();
+ if($('#p-rec').offsetParent)recPanel();if($('#p-sec').offsetParent)secPanel()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+/* file (griglie, mp3, registrazioni) */
+const bpath=k=>'blobs/'+k.replace(/[^\w-]/g,'.')+'.enc';
+async function pack(v){const parts=[];const walk=x=>{if(x instanceof ArrayBuffer){parts.push(new Uint8Array(x));return {__b:parts.length-1}}if(ArrayBuffer.isView(x)){parts.push(new Uint8Array(x.buffer,x.byteOffset,x.byteLength));return {__b:parts.length-1}}if(Array.isArray(x))return x.map(walk);if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=walk(x[k]);return o}return x};
+ let h;if(v instanceof Blob){parts.push(new Uint8Array(await v.arrayBuffer()));h={blob:v.type||'',name:v.name||''}}else h={v:walk(v)};
+ h.sz=parts.map(p=>p.length);const hj=new TextEncoder().encode(JSON.stringify(h)),o=new Uint8Array(4+hj.length+h.sz.reduce((a,b)=>a+b,0));new DataView(o.buffer).setUint32(0,hj.length);o.set(hj,4);let p=4+hj.length;parts.forEach(x=>{o.set(x,p);p+=x.length});return o}
+function unpack(u){const n=new DataView(u.buffer,u.byteOffset).getUint32(0),h=JSON.parse(new TextDecoder().decode(u.subarray(4,4+n)));let p=4+n;const B=h.sz.map(s=>{const b=u.slice(p,p+s).buffer;p+=s;return b});
+ if(h.blob!=null)return new File([B[0]],h.name||'file',{type:h.blob});const un=x=>{if(x&&typeof x==='object'){if(!Array.isArray(x)&&'__b'in x&&Object.keys(x).length===1)return B[x.__b];if(Array.isArray(x))return x.map(un);const o={};for(const k in x)o[k]=un(x[k]);return o}return x};return un(h.v)}
+function upQ(k){if(!SY.q.includes(k))SY.q.push(k);upRun()}
+async function upRun(){if(SY.qrun)return;SY.qrun=true;
+ while(SY.q.length){const k=SY.q[0];try{const v=await idbGet(k);if(v){SY.status='☁ Carico i file sugli altri dispositivi…';synUI();const e=await enc(await pack(v));let sha=null;
+   try{await ghPut(bpath(k),e)}catch(x){if(x.status!==422&&x.status!==409)throw x;sha=(await ghMeta(bpath(k))||{}).sha;await ghPut(bpath(k),e,sha)}
+   (ST.blobs=ST.blobs||{})[k]={t:Date.now(),n:e.length};save()}SY.q.shift()}catch(x){console.warn(x);SY.status='☁ Un file non è stato caricato: riprovo più tardi';synUI();break}}
+ SY.qrun=false;if(SY.q.length)setTimeout(upRun,30000)}
+const syncKey=k=>/:(grid|audio|take:)/.test(k);
+async function dget(k){let v=await idbGet(k);if(v||!SY.on||!syncKey(k)||!(ST.blobs||{})[k])return v;
+ try{const u=await ghRaw(bpath(k));if(!u)return null;v=unpack(new Uint8Array(await dec(u.buffer)));await idbPut(k,v);return v}catch(e){console.warn(e);return null}}
+const dhas=async k=>!!(ST.blobs||{})[k]||!!(await idbGet(k));
+async function dput(k,v){await idbPut(k,v);if(SY.on&&syncKey(k))upQ(k)}
+async function ddel(k){await idbDel(k);if(SY.on&&syncKey(k)&&(ST.blobs||{})[k]){delete ST.blobs[k];save();ghDel(bpath(k)).catch(()=>{})}}
+
 
 /* ---------- dati e cifratura ---------- */
 let DATA={songs:[]},KEY=null;
 async function deriveKey(pw){
  const salt=Uint8Array.from(atob(DATA.salt),c=>c.charCodeAt(0));
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:DATA.iter||150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:DATA.iter||150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt','encrypt']);
 }
 async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},KEY,u.slice(12))}
 async function tryPw(pw){
- try{const k=await deriveKey(pw);KEY=k;const c=Uint8Array.from(atob(DATA.check),x=>x.charCodeAt(0));await dec(c.buffer);return true}catch(e){KEY=null;return false}
+ try{const k=await deriveKey(pw);KEY=k;const c=Uint8Array.from(atob(DATA.check),x=>x.charCodeAt(0));await dec(c.buffer);setTimeout(syncInit,0);return true}catch(e){KEY=null;return false}
 }
 async function remote(path){
  let res=null,c=null;
@@ -266,7 +334,7 @@ function gcol(g){if(!g)return 'var(--mute)';if(GC[g])return GC[g];const L=[...ne
 async function renderList(){
  const L=allSongs().filter(s=>!q||fold(s.t+' '+(s.a||'')).includes(fold(q))).sort((a,b)=>fold(a.t).localeCompare(fold(b.t),'it'));
  const d=await db().catch(()=>null);
- const mine=await Promise.all(L.map(async s=>[!!(await dget(s.id+':grid')),!!(await dget(s.id+':audio'))]));
+ const mine=await Promise.all(L.map(async s=>[await dhas(s.id+':grid'),await dhas(s.id+':audio')]));
  const G=[...new Set(L.map(s=>s.g||''))].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||(b==='Tutti'?1:0)-(a==='Tutti'?1:0)||a.localeCompare(b,'it'));
  const row=(s,i)=>{
   const g=s.grid||mine[i][0],b=s.stems||mine[i][1],tr=s.stems&&Object.keys(s.stems).length>1;
