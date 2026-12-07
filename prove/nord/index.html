@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101218">
+<title>Nord Piano 5 · Archi e volumi · Sala prove</title>
+<link rel="icon" type="image/png" href="../icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap">
+<style>
+:root{--paper:#101218;--ink:#eef0f4;--mute:#8a90a0;--rule:#252935;--acc:#ff5a3c;--panel:#161922;--sans:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans)}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+header{padding:0 0 22px;border-bottom:1px solid var(--rule)}
+.back{display:inline-block;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:10px 0}
+.kick{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-top:14px}
+h1{font:700 34px/1.05 var(--sans);letter-spacing:-.03em;margin-top:8px}
+.lede{color:#c9cdd6;margin-top:14px;font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:13px;color:var(--mute)}
+.t{display:inline-block;font:700 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 6px 3px;border:1px solid currentColor;vertical-align:2px;margin-right:6px;white-space:nowrap}
+.t.m{color:var(--acc)}.t.f{color:#7fb3ff}.t.c{color:#c9cdd6}
+nav.toc{border-bottom:1px solid var(--rule);padding:18px 0 20px}
+nav.toc ol{list-style:none;counter-reset:n;columns:2;column-gap:28px}
+nav.toc li{counter-increment:n;break-inside:avoid}
+nav.toc a{display:flex;gap:10px;padding:7px 0;text-decoration:none;font-size:15px}
+nav.toc a::before{content:counter(n,decimal-leading-zero);font:600 12px/1.9 var(--sans);color:var(--acc);min-width:20px}
+section{padding:34px 0 30px;border-bottom:1px solid var(--rule);scroll-margin-top:10px}
+section>h2{display:flex;gap:14px;align-items:baseline;font:700 25px/1.15 var(--sans);letter-spacing:-.02em}
+section>h2 span{font:600 13px var(--sans);color:var(--acc);letter-spacing:.06em}
+section>p.sub{color:var(--mute);margin-top:6px}
+h3{font:600 18px/1.25 var(--sans);margin:26px 0 8px}
+p{margin-top:10px}
+ul.l,ol.l{margin:10px 0 0 0;list-style:none}
+ul.l li,ol.l li{position:relative;padding:7px 0 7px 22px;border-top:1px solid #1d2029}
+ul.l li:first-child,ol.l li:first-child{border-top:0}
+ul.l li::before{content:'';position:absolute;left:2px;top:17px;width:8px;height:2px;background:var(--acc)}
+ol.l{counter-reset:s}
+ol.l li{counter-increment:s;padding-left:30px}
+ol.l li::before{content:counter(s);position:absolute;left:0;top:7px;font:700 13px/1.55 var(--sans);color:var(--acc)}
+b,strong{font-weight:600}
+.rule6{margin-top:14px;border-top:2px solid var(--ink)}
+.rule6 div{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rule6 i{font:700 22px/1 var(--sans);font-style:normal;color:var(--acc)}
+.rule6 p{margin:0}
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+.tbl th{text-align:left;font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:8px 8px 8px 0;border-bottom:2px solid var(--ink)}
+.tbl td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td:first-child{color:var(--mute);width:34%}
+.prog{margin-top:22px;border-top:3px solid var(--acc)}
+.prog h3{margin:12px 0 2px;display:flex;gap:12px;align-items:baseline}
+.prog h3 em{font-style:normal}
+.prog .use{color:var(--mute);font-size:14px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:12px;border:1px solid var(--rule)}
+.keys div{padding:9px 8px;border-right:1px solid var(--rule);font-size:12.5px;line-height:1.3}
+.keys div:last-child{border-right:0}
+.keys b{display:block;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.keys .on{background:#1f1412;box-shadow:inset 0 3px 0 var(--acc)}
+.keys .rd{box-shadow:inset 0 3px 0 #4a5062}
+.keys .on b{color:var(--acc)}
+.say{margin-top:12px;border-left:3px solid var(--acc);padding:4px 0 4px 14px;font-size:16px;color:#e6e8ee}
+.say small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.warn{margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid #2a2e3a;font-size:14.5px}
+.warn b{color:var(--acc)}
+.songs{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.songs th{text-align:left;font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:8px 8px 8px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.songs td{padding:10px 8px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.songs td.p{font:700 15px var(--sans);color:var(--acc);white-space:nowrap}
+.songs td.n b{display:block;font-size:15px}
+.songs td.n span{color:var(--mute);font-size:12.5px}.songs td.n span.ok{color:#7ed3a1}.songs td.n span.pv{color:#f0b35a}
+.songs tr.g td{padding-top:22px;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--mute)}
+.ok{color:#7ed3a1;font-size:11px;letter-spacing:.08em;white-space:nowrap}
+.pv{color:#f0b35a;font-size:11px;letter-spacing:.08em;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;border-top:2px solid var(--ink)}
+.sum div{padding:12px 10px 12px 0;border-bottom:1px solid var(--rule)}
+.sum b{display:block;font:700 26px/1 var(--sans);color:var(--acc)}
+.sum span{font-size:12.5px;color:var(--mute)}
+.plan{margin-top:12px;border-top:2px solid var(--ink)}
+.plan div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.plan time{font:700 14px var(--sans);color:var(--acc)}
+.src li{font-size:14px}
+/* Nord: pannello rosso, LED, manopole, display */
+:root{--nred:#c4161c;--nred2:#9d0f14;--led:#ff2a1f}
+.npanel{background:linear-gradient(180deg,#d01d22 0%,var(--nred) 45%,var(--nred2) 100%);color:#fff;margin:0 -20px;padding:calc(env(safe-area-inset-top,0px) + 14px) 20px 24px;border-bottom:4px solid #1a0405;position:relative}
+.npanel::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:4px;background:repeating-linear-gradient(90deg,#1a0405 0 18px,#2b0a0c 18px 20px)}
+.npanel .back{color:rgba(255,255,255,.82)}
+.npanel .kick{color:#fff;opacity:.85;display:flex;gap:10px;align-items:center}
+.npanel .kick::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff}
+.npanel h1{color:#fff}
+.npanel .lede{color:rgba(255,255,255,.9)}
+.silk{display:flex;gap:0;margin-top:18px;border-top:1px solid rgba(255,255,255,.45);font:600 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.silk span{flex:1;padding:7px 0 0;border-left:1px solid rgba(255,255,255,.45);padding-left:8px;opacity:.9}
+.silk span:first-child{border-left:0;padding-left:0}
+.legend{background:var(--paper);margin:0 -20px;padding:14px 20px 0}
+.oled{display:inline-flex;gap:10px;align-items:center;background:#05060a;border:1px solid #2a2e3a;padding:5px 10px 4px;font:500 13px/1.2 ui-monospace,'SF Mono',Menlo,monospace;color:#e9f0ff;letter-spacing:.06em;text-shadow:0 0 6px rgba(190,215,255,.45)}
+.oled i{font-style:normal;color:#8fa3c8}
+.keys{background:#17181c;border:1px solid #2c2f38}
+.keys div{position:relative;padding:12px 10px 10px 28px;border-right:1px solid #2c2f38}
+.keys div::before{content:'';position:absolute;left:10px;top:15px;width:9px;height:9px;border-radius:50%;background:#3a1212;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.keys .on{background:#17181c;box-shadow:none}
+.keys .on::before{background:var(--led);box-shadow:0 0 4px var(--led),0 0 12px rgba(255,42,31,.65)}
+.keys .rd{box-shadow:none}
+.keys .rd::before{background:#5a1a17;box-shadow:0 0 0 1.5px #ff2a1f inset}
+.keys b{color:#d9dce4;font-size:10px}
+.keys .on b{color:#fff}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--mute)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg span::before{content:'';width:8px;height:8px;border-radius:50%}
+.lg .a::before{background:var(--led);box-shadow:0 0 8px var(--led)}
+.lg .b::before{background:#5a1a17;box-shadow:0 0 0 1.5px #ff2a1f inset}
+.lg .c::before{background:#3a1212}
+.kn{display:inline-block;width:26px;height:26px;vertical-align:-8px;margin-right:6px}
+.prog{border-top:3px solid var(--nred)}
+section>h2 span{color:var(--led)}
+.rule6 i{color:var(--led)}
+footer{padding:28px 0 calc(env(safe-area-inset-bottom,0px) + 40px);color:var(--mute);font-size:13px}
+.top{opacity:0;pointer-events:none;transition:opacity .2s}.top.v{opacity:1;pointer-events:auto}.top{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:46px;height:46px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:20px}
+@media (max-width:560px){
+ h1{font-size:29px}
+ nav.toc ol{columns:1}
+ .keys{grid-template-columns:repeat(2,1fr)}
+ .keys div:nth-child(2){border-right:0}
+ .keys div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+ .sum{grid-template-columns:repeat(2,1fr)}
+ .tbl td:first-child{width:40%}
+ .songs .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header id="inizio">
+ <div class="npanel">
+ <a class="back" href="../">← Sala prove</a>
+ <p class="kick">Tutorial · Piano 5</p>
+ <h1>Archi realistici e volumi coerenti in 4 programmi</h1>
+ <p class="lede">Obiettivo: un solo piano, un solo suono d'archi, al massimo 4 programmi per tutti i 20 brani. Quando passi da un programma all'altro il fonico non deve sentire salti di volume, e in diretta tocchi solo un tasto e un pedale.</p>
+ <div class="silk"><span>Piano</span><span>Sample Synth</span><span>Effects</span><span>Program</span></div>
+ </div>
+ <div class="legend">
+  <span><i class="t m">Manuale</i>dal manuale o dal sito Nord</span>
+  <span><i class="t f">Forum</i>da tastieristi esperti</span>
+  <span><i class="t c">Consiglio</i>valore di partenza mio, da rifinire a orecchio</span>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Indice">
+ <ol>
+  <li><a href="#come">Come ragiona il Nord</a></li>
+  <li><a href="#regole">Le 6 regole</a></li>
+  <li><a href="#prima">Prima di iniziare</a></li>
+  <li><a href="#archi">Archi realistici</a></li>
+  <li><a href="#programmi">I 4 programmi</a></li>
+  <li><a href="#volumi">Volumi coerenti: il metodo</a></li>
+  <li><a href="#diretta">In diretta</a></li>
+  <li><a href="#fonico">Soundcheck col fonico</a></li>
+  <li><a href="#brani">I 20 brani alla prova</a></li>
+  <li><a href="#piano">Piano di lavoro: 3 ore</a></li>
+  <li><a href="#fonti">Fonti e limiti</a></li>
+ </ol>
+</nav>
+
+<section id="come">
+ <h2><span>01</span>Come ragiona il Nord Piano 5</h2>
+ <p class="sub">Cinque cose da sapere prima di toccare una manopola.</p>
+ <ul class="l">
+  <li><i class="t m">Manuale</i><b>Quattro strati:</b> Piano A, Piano B, Synth A, Synth B. Ognuno si accende e si spegne col suo tasto. Per sommarne due tieni premuto quello acceso e premi l'altro. Un programma contiene tutto: piani, synth ed effetti.</li>
+  <li><i class="t m">Manuale</i><b>Uno split solo.</b> Ogni strato sta su tutta la tastiera, solo a sinistra (LO) o solo a destra (UP), col suo tasto KB Split. Il punto di split ha 7 posizioni tra C3 e C6. Il passaggio può essere netto oppure sfumato su 12 o 24 semitoni (X-Fade 1 e 2).</li>
+  <li><i class="t m">Manuale</i><b>Volume per strato, senza numeri.</b> La manopola LEVEL regola lo strato selezionato e ti mostra il valore coi LED. Shift+LEVEL muove insieme tutti gli strati sovrapposti. Il Master Level <b>non si salva</b> nel programma.</li>
+  <li><i class="t m">Manuale</i><b>Effetti condivisi.</b> Il riverbero è uno solo per tutto il programma. Mod 1, Mod 2 e Amp/Comp vanno sui piani oppure sui synth, mai su un misto dei due. EQ e Delay possono agire su tutti e quattro gli strati.</li>
+  <li><i class="t m">Manuale</i><b>Pedale di volume.</b> C'è un ingresso per un pedale d'espressione (non incluso: tipo Yamaha FC-7 o Roland EV-5). Si assegna al piano con Shift+Touch, ai synth con Shift+Dynamics. Col pedale collegato, la manopola LEVEL segue il pedale e il valore salvato fa da <b>tetto</b>.</li>
+  <li><i class="t m">Manuale</i><b>Cambi senza buchi.</b> Il Nord cambia suono o programma mentre suoni, senza tagliare le note («seamless transitions»). Ogni strato si può spostare di un'ottava (Shift+Layer A/B), ma la trasposizione vale per tutto il programma.</li>
+ </ul>
+</section>
+
+<section id="regole">
+ <h2><span>02</span>Le 6 regole</h2>
+ <p class="sub">Tutto il resto del tutorial viene da qui.</p>
+ <div class="rule6">
+  <div><i>1</i><p><b>Un solo piano in tutti i programmi.</b> Stesso modello di grand: cambiano solo Timbre e livello. Il fonico regola l'equalizzazione una volta e vale per tutta la serata.</p></div>
+  <div><i>2</i><p><b>Un solo suono d'archi.</b> Stesso campione ovunque. Cambia solo come lo suoni (attacco, dinamica) e dove sta sulla tastiera.</p></div>
+  <div><i>3</i><p><b>Il piano è il metro.</b> Si livella tutto contro il programma di piano, suonando sempre lo stesso passaggio.</p></div>
+  <div><i>4</i><p><b>Master Level fermo.</b> Sempre nella stessa posizione, segnata con un pezzetto di nastro. Non si tocca durante la serata.</p></div>
+  <div><i>5</i><p><b>Margine, non massimo.</b> Nessun LEVEL tutto aperto: lascia corsa per i brani che chiedono di più. Il «più forte» lo danno il pedale e il tuo tocco, non un programma più alto.</p></div>
+  <div><i>6</i><p><b>In diretta tre gesti.</b> Tasto programma, pedale archi, al massimo un tasto strato. Niente manopole.</p></div>
+ </div>
+</section>
+
+<section id="prima">
+ <h2><span>03</span>Prima di iniziare</h2>
+ <p class="sub">Dieci minuti, una volta sola.</p>
+ <ol class="l">
+  <li><i class="t c">Consiglio</i><b>Master Level:</b> scegli una posizione (per esempio intorno a 3/4) e segnala col nastro. <i class="t f">Forum</i>sul forum Nord c'è chi lo tiene a metà e chi più alto: conta che sia sempre la stessa.</li>
+  <li><i class="t m">Manuale</i><b>Memory Protect su OFF</b> mentre crei i programmi (altrimenti non salvi). Rimettilo su ON prima di uscire di casa.</li>
+  <li><i class="t c">Consiglio</i><b>I 4 programmi uno accanto all'altro,</b> nella stessa pagina di una banca (per esempio A:11, A:12, A:13, A:14). Così in diretta cambi con un solo tasto. <i class="t m">Manuale</i>evita il Live Mode per il concerto: lì ogni modifica si salva da sola.</li>
+  <li><i class="t c">Consiglio</i><b>Touch MEDIUM in tutti i programmi.</b> Se cambia il tocco da un programma all'altro, cambia anche il volume che tiri fuori con la stessa forza.</li>
+  <li><i class="t m">Manuale</i><b>Mono:</b> se il fonico prende un solo cavo, attiva il Mono con Shift+Transpose. Si spegne quando spegni la tastiera: va riattivato a ogni concerto. <i class="t f">Forum</i>chiedi sempre se il locale è in stereo o in mono: in mono certi suoni si perdono.</li>
+  <li><i class="t c">Consiglio</i><b>Il pedale di volume per gli archi</b> è la cosa che rende tutto semplice. Senza pedale il tutorial funziona lo stesso, ma dosi gli archi girando il loro LEVEL.</li>
+ </ol>
+</section>
+
+<section id="archi">
+ <h2><span>04</span>Archi realistici</h2>
+ <p class="sub">Metà del realismo è il suono, l'altra metà è come lo suoni.</p>
+
+ <h3>Il campione</h3>
+ <ul class="l">
+  <li><i class="t m">Manuale</i>Il Piano 5 legge la Nord Sample Library, che include gli archi <b>Symphobia</b> (ProjectSAM), registrati in sala da concerto con microfoni vicini e da palco.</li>
+  <li><i class="t f">Forum</i>Un utente del Piano 5 usa come archi legato <b>«OrchStrings Legato»</b>. Tra i Symphobia i nomi finiscono in <b>Cls</b> o <b>Amb</b>: il primo dovrebbe essere il microfono vicino (più definito, passa meglio con la band), il secondo l'ambiente (più morbido).</li>
+  <li><i class="t m">Manuale</i>Sul Piano 5 funziona anche lo <b>Spitfire String Quintet</b>, un quintetto più intimo: è il colore giusto per Burn, se lo carichi col Nord Sound Manager.</li>
+  <li><i class="t c">Consiglio</i>Prova in 5 minuti: tre accordi tenuti nel registro medio con ciascun candidato. Scegli quello che sembra un'orchestra a due metri, non un tappeto di synth. Da lì non lo cambi più.</li>
+ </ul>
+
+ <h3>I parametri del Synth</h3>
+ <table class="tbl">
+  <tr><th>Parametro</th><th>Cosa fa e dove metterlo</th></tr>
+  <tr><td>Attack</td><td><i class="t m">Manuale</i>tempo per arrivare al volume pieno. <i class="kn" data-h="10.5"></i><i class="t c">Consiglio</i>col piano sopra: ore 10–11 (il martelletto resta davanti, gli archi arrivano dopo). Archi da soli: ore 9–10.</td></tr>
+  <tr><td>Decay/Release</td><td><i class="t m">Manuale</i>a ore 12 la nota resta finché tieni il tasto, oltre aggiunge coda. <i class="kn" data-h="12.75"></i><i class="t c">Consiglio</i>ore 12:30–1: una coda breve, come un arco che si stacca.</td></tr>
+  <tr><td>Dynamics</td><td><i class="t m">Manuale</i>1–3 allargano la risposta al tocco. <i class="t c">Consiglio</i>1 quando stanno sotto il piano (volume stabile, il fonico ringrazia), 2 quando suonano da soli.</td></tr>
+  <tr><td>Timbre</td><td><i class="t m">Manuale</i>SOFT attenua gli acuti, BRIGHT li esalta. <i class="t c">Consiglio</i>SOFT sotto il piano, normale da soli.</td></tr>
+  <tr><td>Unison</td><td><i class="t m">Manuale</i>aggiunge copie stonate e allargate. <i class="t c">Consiglio</i>OFF: fa suonare gli archi da synth e in mono può impastare.</td></tr>
+  <tr><td>Vibrato</td><td><i class="t c">Consiglio</i>OFF: il vibrato è già nei campioni.</td></tr>
+  <tr><td>Sustain (Shift+Timbre)</td><td><i class="t m">Manuale</i>fa agire il pedale di risonanza anche sui synth. <i class="t c">Consiglio</i>ON quando gli archi sono sotto il piano (seguono il tuo pedale). OFF quando sono a sinistra da soli: lì leghi con le dita, come un arco.</td></tr>
+ </table>
+
+ <h3>Come si suonano</h3>
+ <ul class="l">
+  <li><i class="t f">Fonti</i><b>Accordi aperti, non stretti in un'ottava.</b> Gli arrangiatori lo chiamano «keyboard-itis»: tutte le note ammassate dove cade la mano. Allarga gli accordi tra le due mani.</li>
+  <li><i class="t f">Fonti</i><b>Lascia il grave a basso e cassa.</b> Sotto il Do3 circa gli archi impastano col basso: tienili nel registro medio.</li>
+  <li><i class="t f">Fonti</i><b>Raddoppia la melodia un'ottava sopra</b> nei momenti grandi: è il gesto dei violini.</li>
+  <li><i class="t c">Consiglio</i><b>Note lunghe e legate.</b> Attacca la nota nuova prima di lasciare la vecchia. Tre o quattro voci bastano.</li>
+  <li><i class="t c">Consiglio</i><b>Gli archi non copiano il piano.</b> Il piano fa il ritmo, gli archi tengono. Se suoni lo stesso ritmo con tutti e due, sparisce l'effetto orchestra.</li>
+  <li><i class="t c">Consiglio</i><b>Il crescendo lo fa il piede,</b> non la forza sui tasti: per questo Dynamics è basso.</li>
+ </ul>
+
+ <h3>EQ: prima togliere, poi aggiungere</h3>
+ <p><i class="t f">Fonti</i>Per il piano in band si tagliano bassi e medio-bassi; gli archi partono piatti. <i class="t m">Manuale</i>L'EQ del Nord ha bassi a 100 Hz, acuti a 4 kHz e un medio regolabile da 200 Hz a 8 kHz, ±15 dB, e può valere per tutti gli strati.</p>
+ <p><i class="t c">Consiglio</i>Uguale in tutti i programmi: Bass −3 dB, Mid −2 dB verso i 300–400 Hz, Treble +1 dB.</p>
+</section>
+
+<section id="programmi">
+ <h2><span>05</span>I 4 programmi</h2>
+ <p class="sub">Stesso piano e stessi archi in tutti e quattro, nei posti A:11–A:14. Ogni riquadro è uno strato, col suo LED.</p>
+ <div class="lg"><span class="a">acceso</span><span class="b">salvato spento, pronto da accendere</span><span class="c">non usato</span></div>
+
+ <div class="prog">
+  <h3><em class="oled"><i>A:11</i>P1 PIANO</em>Piano</h3>
+  <p class="use">Brani guidati dal piano, pop e varietà. Con due suoni di scorta pronti.</p>
+  <div class="keys">
+   <div class="on"><b>Piano A</b>Grand, tutta la tastiera</div>
+   <div><b>Piano B</b>spento</div>
+   <div class="rd"><b>Synth A</b>synth anni '80 (pronto)</div>
+   <div class="rd"><b>Synth B</b>organo (pronto)</div>
+  </div>
+  <table class="tbl">
+   <tr><td>Piano A</td><td>Grand, Timbre BRIGHT, Touch MEDIUM, String Resonance ON basso, Soft Release e Pedal Noise OFF</td></tr>
+   <tr><td>Amp/Comp</td><td><i class="kn" data-h="9"></i>COMP sui piani, ore 9: tiene il volume stabile</td></tr>
+   <tr><td>Synth A (spento)</td><td>Un pad o un brass synth dalla libreria (scegli tu sullo strumento): per I Wanna Dance with Somebody</td></tr>
+   <tr><td>Synth B (spento)</td><td>Un organo, se lo trovi nella libreria: per That's Life</td></tr>
+   <tr><td>Riverbero</td><td><i class="kn" data-h="9"></i>ROOM, DARK, Dry/Wet ore 9</td></tr>
+   <tr><td>Livello</td><td><i class="kn" data-h="2"></i>Piano A a circa 2/3: è il <b>riferimento</b> di tutti gli altri</td></tr>
+  </table>
+ </div>
+
+ <div class="prog">
+  <h3><em class="oled"><i>A:12</i>P2 PNO+ARCHI</em>Piano + archi</h3>
+  <p class="use">Ballate e brani da musical. Spegnendo il piano diventa «archi sotto».</p>
+  <div class="keys">
+   <div class="on"><b>Piano A</b>Grand, tutta la tastiera</div>
+   <div><b>Piano B</b>spento</div>
+   <div class="on"><b>Synth A</b>Archi, tutta la tastiera</div>
+   <div><b>Synth B</b>spento</div>
+  </div>
+  <table class="tbl">
+   <tr><td>Come partire</td><td>Salva una copia di P1 nel posto accanto e modificala</td></tr>
+   <tr><td>Piano A</td><td>Timbre MID, livello un po' sotto P1 (gli archi aggiungono corpo)</td></tr>
+   <tr><td>Synth A: archi</td><td><i class="kn" data-h="10.5"></i>Attack ore 10–11 · Release ore 12:30–1 · Dynamics 1 · SOFT · Unison e Vibrato OFF · Sustain ON</td></tr>
+   <tr><td>Pedale</td><td>Shift+Dynamics: il pedale comanda i synth. LEVEL archi = il massimo che ti serve</td></tr>
+   <tr><td>Riverbero</td><td><i class="kn" data-h="10"></i>STAGE, DARK, Dry/Wet ore 10</td></tr>
+   <tr><td>In diretta</td><td>Pedale per dosare gli archi. Tasto Piano A per toglierlo o rimetterlo</td></tr>
+  </table>
+ </div>
+
+ <div class="prog">
+  <h3><em class="oled"><i>A:13</i>P3 SPLIT</em>Split: archi a sinistra, piano a destra</h3>
+  <p class="use">Quando la destra fa un riff o accordi ritmici di piano e la sinistra tiene l'orchestra.</p>
+  <div class="keys">
+   <div class="on"><b>Piano A</b>Grand, solo destra (UP)</div>
+   <div><b>Piano B</b>spento</div>
+   <div class="on"><b>Synth A</b>Archi, solo sinistra (LO)</div>
+   <div class="rd"><b>Synth B</b>Archi a destra (pronto)</div>
+  </div>
+  <table class="tbl">
+   <tr><td>Split</td><td>C4 (Do centrale: il LED te lo mostra sulla tastiera), X-Fade OFF</td></tr>
+   <tr><td>Synth A: archi a sinistra</td><td><i class="kn" data-h="9.5"></i>Attack ore 9–10 · Dynamics 2 · Timbre normale · Sustain OFF. Se la sinistra è troppo bassa: Octave +1</td></tr>
+   <tr><td>Synth B (spento)</td><td>Stessi archi, solo destra, livello basso: li accendi quando vuoi archi anche sotto la melodia</td></tr>
+   <tr><td>Piano A</td><td>Timbre MID, livello come P2</td></tr>
+   <tr><td>Livelli</td><td>Archi a sinistra e piano a destra alla pari</td></tr>
+   <tr><td>Pedale</td><td>Sui synth, come P2</td></tr>
+  </table>
+  <div class="warn"><b>Quando conviene lo split?</b> Quando il basso della band copre il grave e tu devi fare due cose insieme: riff di piano e archi tenuti. Se invece il piano deve avere anche i bassi (ballata piano e voce), resta su P2.</div>
+ </div>
+
+ <div class="prog">
+  <h3><em class="oled"><i>A:14</i>P4 ARCHI</em>Archi da soli</h3>
+  <p class="use">Intro e brani dove l'orchestra porta tutto. Il piano è pronto, leggero.</p>
+  <div class="keys">
+   <div class="rd"><b>Piano A</b>Grand leggero (pronto)</div>
+   <div><b>Piano B</b>spento</div>
+   <div class="on"><b>Synth A</b>Archi, tutta la tastiera</div>
+   <div><b>Synth B</b>spento</div>
+  </div>
+  <table class="tbl">
+   <tr><td>Synth A: archi</td><td><i class="kn" data-h="9.5"></i>Stesso campione · Attack ore 9–10 · Dynamics 2 · Timbre normale · Sustain ON</td></tr>
+   <tr><td>Piano A (spento)</td><td>Timbre SOFT o MID, livello basso: quando lo accendi fa l'arpa o gli arpeggi, non il protagonista</td></tr>
+   <tr><td>Staccato</td><td>Per note corte (stile Firework) porta l'Attack tutto a sinistra e suona corto</td></tr>
+   <tr><td>Livello</td><td>Archi alla stessa altezza percepita del piano di P1</td></tr>
+  </table>
+ </div>
+</section>
+
+<section id="volumi">
+ <h2><span>06</span>Volumi coerenti: il metodo</h2>
+ <p class="sub">Circa 45 minuti. Una volta fatto bene, non ci torni.</p>
+ <div class="warn"><b>Stesso volume percepito, non stessi decibel.</b> <i class="t f">Forum</i>Sul forum Nord c'è chi sconsiglia di livellare solo col misuratore: archi tenuti e piano percussivo, allo stesso picco, non suonano uguali. Altri usano il misuratore a casa e poi rifiniscono col fonico. Qui fai tutte e due le cose: il misuratore ti evita gli errori grossi, l'orecchio decide.</div>
+ <ol class="l">
+  <li><i class="t c">Consiglio</i><b>Prepara il misuratore.</b> Nord nella Zoom H6, guadagno fisso (segnalo), cuffie a volume fisso. Lo schermo della H6 ti dà i picchi.</li>
+  <li><b>Scegli un passaggio di riferimento:</b> 8 battute mezzoforte, sempre le stesse (per esempio il ritornello di La loi du plus fort).</li>
+  <li><b>P1:</b> suonalo e regola l'ingresso della H6 perché i picchi stiano intorno a −12 dB. Da qui l'ingresso non si tocca più.</li>
+  <li><b>P2:</b> stesso passaggio, pedale archi a circa 3/4. Regola i LEVEL di piano e archi finché il picco è simile (±2 dB) e, a orecchio, il volume è lo stesso. Se il misuratore dice uguale ma sembra più forte, vince l'orecchio: abbassa gli archi.</li>
+  <li><b>P3:</b> sinistra archi tenuti, destra piano. Stessa cosa.</li>
+  <li><b>P4:</b> archi soli, poi accendi Piano A e controlla che non salti fuori.</li>
+  <li><b>Prova del cambio:</b> tieni un accordo e salta P1 → P2 → P3 → P4 → P1. Grazie ai cambi senza buchi senti subito se uno sporge.</li>
+  <li><i class="t m">Manuale</i><b>Salva ognuno:</b> STORE, scegli il posto, STORE di nuovo. Con Shift+Store gli dai un nome (P1 PIANO, P2 PNO+ARCHI…).</li>
+  <li><i class="t f">Forum</i><b>Con la band:</b> se un programma sparisce nel mix, correggi prima l'EQ e poi il volume. Un tastierista del forum lo dice così: non basta il volume, serve l'EQ giusto.</li>
+ </ol>
+ <h3>Il margine per i brani più forti</h3>
+ <p><i class="t c">Consiglio</i>Il pedale a circa <b>3/4 è il tuo «normale»</b>. Pedale tutto giù = archi più forti, senza cambiare programma. Per il piano il margine è il tocco: con Touch MEDIUM e LEVEL a 2/3 hai ancora strada. Se un brano chiede proprio di più (Dancing Queen in chiusura, per esempio), lo dici al fonico: è lui che alza, non un tuo programma più forte.</p>
+</section>
+
+<section id="diretta">
+ <h2><span>07</span>In diretta</h2>
+ <p class="sub">Tre gesti, nient'altro.</p>
+ <ol class="l">
+  <li><b>Tasto programma:</b> P1–P4, uno accanto all'altro. Puoi cambiare anche con le note che suonano.</li>
+  <li><b>Pedale:</b> archi su e giù (3/4 normale, a fondo margine).</li>
+  <li><b>Un tasto strato al massimo:</b> Piano A in P2 e P4, Synth B in P3, Synth A o B in P1.</li>
+ </ol>
+ <div class="warn"><b>Mai durante la serata:</b> Master Level, EQ, riverbero, LEVEL degli strati. Se senti che qualcosa non va, guarda il fonico: lo correggete insieme tra un brano e l'altro.</div>
+</section>
+
+<section id="fonico">
+ <h2><span>08</span>Soundcheck col fonico</h2>
+ <p class="sub">Cinque minuti che ti salvano la serata.</p>
+ <ol class="l">
+  <li><b>Stereo o mono?</b> Chiedilo subito; se è mono, Shift+Transpose.</li>
+  <li><i class="t f">Forum</i><b>Fagli sentire il più forte e il più debole</b>, così regola il guadagno una volta e non ha sorprese: P2 col pedale a fondo, poi P1 piano.</li>
+  <li><i class="t f">Forum</i><b>Chiedigli di segnalarti</b> se un suono esce troppo o troppo poco in sala.</li>
+  <li><b>Nella spia:</b> piano e voce, quanto basta per suonare piano senza forzare.</li>
+ </ol>
+ <h3>Da dire in francese</h3>
+ <p class="say">« J'ai quatre sons, calés au même niveau. Je vous joue le plus fort et le plus doux, comme ça vous réglez le gain une fois pour toutes. Les cordes, je les dose au pied. »<small>Per il guadagno.</small></p>
+ <p class="say">« Vous êtes en stéréo ou en mono ? »<small>Prima di collegare.</small></p>
+ <p class="say">« Si quelque chose ressort trop dans la salle, faites-moi signe. »<small>Alla fine del soundcheck.</small></p>
+</section>
+
+<section id="brani">
+ <h2><span>09</span>I 20 brani alla prova</h2>
+ <p class="sub">Programma, gesto in diretta e volume per ogni brano. <span class="ok">● BASE</span> = verificato sulla base che mi hai mandato. <span class="pv">● PROVV.</span> = senza base, dall'arrangiamento originale: lo confermo quando mi mandi l'MP3.</p>
+ <div class="sum">
+  <div><b>5</b><span>P1 Piano</span></div>
+  <div><b>10</b><span>P2 Piano + archi</span></div>
+  <div><b>2</b><span>P3 Split</span></div>
+  <div><b>3</b><span>P4 Archi</span></div>
+ </div>
+ <table class="songs">
+  <tr><th>Brano</th><th>Prog.</th><th>In diretta e volume</th></tr>
+  <tr class="g"><td colspan="3">Maarten</td></tr>
+  <tr><td class="n"><b>Moving Too Fast</b><span class="ok">● BASE</span></td><td class="p">P2</td><td>Piano guida. Pedale archi basso, su nella parte centrale.</td></tr>
+  <tr><td class="n"><b>I Can't Stand Still</b><span class="ok">● BASE</span></td><td class="p">P2</td><td>Piano metà del tempo, archi a tratti: pedale basso, lo alzi dove entrano.</td></tr>
+  <tr><td class="n"><b>You'll Be in My Heart</b><span class="ok">● BASE</span></td><td class="p">P4</td><td>Nella base portano chitarra e archi, il piano quasi non c'è. Archi soli; accendi Piano A leggero quando serve. Pedale verso 3/4.</td></tr>
+  <tr><td class="n"><b>Ugly in This Ugly World</b><span class="ok">● BASE</span></td><td class="p">P4</td><td>Archi nella parte centrale, piano solo verso la fine: accendi Piano A lì.</td></tr>
+  <tr><td class="n"><b>It Takes Two</b><span class="ok">● BASE</span></td><td class="p">P2</td><td>Archi per circa 3/4 del brano: pedale un po' più su del solito. Piano a tratti, in terzine.</td></tr>
+  <tr><td class="n"><b>Grow As We Go</b><span class="pv">● PROVV.</span></td><td class="p">P2</td><td>Nel disco di Ben Platt ci sono piano, archi e organo. Piano protagonista, archi col pedale.</td></tr>
+  <tr class="g"><td colspan="3">Marika</td></tr>
+  <tr><td class="n"><b>La loi du plus fort</b><span class="ok">● BASE</span></td><td class="p">P2</td><td>0:00–0:30 pedale a zero (piano e voce). Dalle 0:30 archi su. Da circa 3:30 archi più presenti, piano leggero.</td></tr>
+  <tr><td class="n"><b>Résiste</b><span class="ok">● BASE</span></td><td class="p">P1</td><td>Il piano guida circa l'80% della base. Synth spenti.</td></tr>
+  <tr><td class="n"><b>...Baby One More Time</b><span class="ok">● BASE</span></td><td class="p">P3</td><td>Destra riff e accordi di piano, sinistra archi tenuti. Gli archi sono più presenti del piano: pedale alto. Synth B per archi anche a destra.</td></tr>
+  <tr><td class="n"><b>Firework</b><span class="pv">● PROVV.</span></td><td class="p">P3</td><td>Nell'originale gli archi fanno note corte e ripetute: a sinistra suonale staccate (Attack tutto a sinistra), piano a destra. Brano forte: margine col pedale.</td></tr>
+  <tr><td class="n"><b>When Will My Life Begin</b><span class="pv">● PROVV.</span></td><td class="p">P2</td><td>Brano allegro, chitarra e orchestra: piano leggero e ritmico, archi bassi.</td></tr>
+  <tr><td class="n"><b>Mamma Mia</b><span class="pv">● PROVV.</span></td><td class="p">P1</td><td>Il riff staccato dell'intro è la firma del brano: piano brillante, synth spenti. Brano forte: margine col tocco.</td></tr>
+  <tr class="g"><td colspan="3">Esther</td></tr>
+  <tr><td class="n"><b>Burn</b><span class="ok">● BASE</span></td><td class="p">P2</td><td>Da camera: piano circa il 70% del brano. Se carichi lo Spitfire String Quintet, mettilo nel Synth A al posto dell'ensemble.</td></tr>
+  <tr><td class="n"><b>That's Life</b><span class="pv">● PROVV.</span></td><td class="p">P1</td><td>Nel disco di Sinatra l'intro e i riempitivi sono di organo Hammond: accendi Synth B (organo) per intro e risposte.</td></tr>
+  <tr><td class="n"><b>Valerie</b><span class="pv">● PROVV.</span></td><td class="p">P1</td><td>Versione Ronson/Winehouse: fiati, chitarre e archi aggiunti nel mix. Tu fai il piano, ritmico.</td></tr>
+  <tr><td class="n"><b>Part of Your World</b><span class="pv">● PROVV.</span></td><td class="p">P4</td><td>Ballata orchestrale: archi protagonisti, accendi Piano A leggero per gli arpeggi (fa l'arpa).</td></tr>
+  <tr><td class="n"><b>Hopelessly Devoted to You</b><span class="pv">● PROVV.</span></td><td class="p">P2</td><td>Ballata in 12/8: piano in terzine, archi tenuti col pedale.</td></tr>
+  <tr><td class="n"><b>I Wanna Dance with Somebody</b><span class="pv">● PROVV.</span></td><td class="p">P1</td><td>Anni '80, synth: accendi Synth A (pad o brass). Brano forte: margine col tocco.</td></tr>
+  <tr class="g"><td colspan="3">Tutti</td></tr>
+  <tr><td class="n"><b>Honey Honey</b><span class="ok">● BASE</span></td><td class="p">P2</td><td>Chitarra sempre presente, piano a tratti: archi bassi, pedale verso metà.</td></tr>
+  <tr><td class="n"><b>Dancing Queen</b><span class="pv">● PROVV.</span></td><td class="p">P2</td><td>Piano (glissato iniziale) e archi. È il brano che chiede di più: pedale a fondo nei ritornelli e tocco pieno. Avvisa il fonico.</td></tr>
+ </table>
+ <div class="warn"><b>Risultato:</b> tutti i 20 brani stanno in 4 programmi, con al massimo un tasto strato per brano. I brani più forti prendono il volume dal pedale e dal tocco, non da un programma diverso, quindi il fonico non deve inseguirti.</div>
+</section>
+
+<section id="piano">
+ <h2><span>10</span>Piano di lavoro: 3 ore</h2>
+ <div class="plan">
+  <div><time>0:00–0:15</time><p>Impostazioni fisse (capitolo 3). Nastro sul Master Level, Memory Protect OFF.</p></div>
+  <div><time>0:15–0:30</time><p>Scegli il piano e gli archi (capitolo 4). Da qui non li cambi più.</p></div>
+  <div><time>0:30–1:15</time><p>Costruisci P1, poi P2 copiando P1, poi P3 e P4 (capitolo 5). Salva ognuno.</p></div>
+  <div><time>1:15–2:00</time><p>Livella i volumi con la H6 e l'orecchio (capitolo 6). Prova del cambio con un accordo tenuto.</p></div>
+  <div><time>2:00–2:45</time><p>Sala prove: un brano per programma con la base (La loi du plus fort, Résiste, ...Baby One More Time, You'll Be in My Heart). Ritocca solo se qualcosa sporge.</p></div>
+  <div><time>2:45–3:00</time><p>Salva, Memory Protect ON, scrivi qui nella Sala prove cosa hai cambiato e te lo aggiorno.</p></div>
+ </div>
+</section>
+
+<section id="fonti">
+ <h2><span>11</span>Fonti e limiti</h2>
+ <h3>Cosa non ho potuto vedere</h3>
+ <ul class="l">
+  <li><b>Video YouTube:</b> il sito non mi lascia leggerli né trascriverli. I più utili da guardare sono i brevi tutorial «Nord Piano 5: How to Create a Layer / How to Create a Split / How to Edit a Split Point / How to use the Effects / How to Store and Name a Program» (Sound Technology, distributore Nord nel Regno Unito) e la demo di Joel Lyssarides sugli archi Symphobia.</li>
+  <li><b>Manuale ufficiale v1.2x:</b> il PDF di Nord non si è scaricato da qui. Ho usato una copia online della versione 1.1x e il sito Nord. È la fonte migliore: le pagine 10–20 coprono tutto questo tutorial.</li>
+  <li><b>Elenco esatto dei campioni di fabbrica:</b> non è pubblico in pagina. I nomi esatti li controlli scorrendo il Sample Synth sullo strumento.</li>
+ </ul>
+ <h3>Fonti usate</h3>
+ <ul class="l src">
+  <li><a href="https://www.nordkeyboards.com/products/nord-piano-5/downloads">Nord: manuale e download del Piano 5</a></li>
+  <li><a href="https://manuals.online/nord/musical-instrument/piano-5-88/user-manual/1chlw">Manuale Nord Piano 5 (copia online, v1.1x)</a></li>
+  <li><a href="https://www.nordkeyboards.com/products/nord-piano-5/specifications/">Nord: specifiche del Piano 5</a></li>
+  <li><a href="https://www.soundonsound.com/reviews/clavia-nord-piano-5">Sound On Sound: recensione del Nord Piano 5</a></li>
+  <li><a href="https://www.norduserforum.com/viewtopic.php?p=48945">Nord User Forum: bilanciare i suoni dal vivo</a></li>
+  <li><a href="https://www.norduserforum.com/viewtopic.php?p=147065">Nord User Forum: volume sul palco</a></li>
+  <li><a href="https://www.norduserforum.com/viewtopic.php?t=26317">Nord User Forum: suoni preferiti sul Piano 5</a></li>
+  <li><a href="https://forums.musicplayer.com/topic/129141-dealing-with-quotunfamiliarquot-sound-men-or-not/">MusicPlayer forum: lavorare col fonico</a></li>
+  <li><a href="https://www.sweetwater.com/insync/avoid-keyboard-itis-arrangements/">Sweetwater: evitare la «keyboard-itis»</a></li>
+  <li><a href="https://yamahasynth.com/learn/live-performance/level-up-your-gigs-the-art-of-eq/">Yamaha Synth: l'EQ dal vivo</a></li>
+  <li><a href="https://hub.yamaha.com/keyboards/k-how-to/layering-digital-keyboard-sounds">Yamaha: piano e archi in layer</a></li>
+  <li><a href="https://www.nordkeyboards.com/sounds/sound-collections/spitfire-string-quintet/">Nord: Spitfire String Quintet</a></li>
+ </ul>
+</section>
+
+<footer>Sala prove · paolorubinacci.com/prove · dicembre 2026</footer>
+</div>
+<a class="top" href="#inizio" aria-label="Torna su">↑</a>
+<script>
+/* manopole stile Nord: corsa da ore 7 a ore 5, indice sulla posizione indicata */
+document.querySelectorAll('.kn').forEach(el=>{
+ const h=parseFloat(el.dataset.h),a=((h%12)*30)*Math.PI/180,c=13,r=9;
+ const x=c+Math.sin(a)*(r-1.5),y=c-Math.cos(a)*(r-1.5);
+ const arc=(d0,d1)=>{const p=d=>[c+Math.sin(d*Math.PI/180)*12,c-Math.cos(d*Math.PI/180)*12];const [x0,y0]=p(d0),[x1,y1]=p(d1);return `M${x0.toFixed(2)} ${y0.toFixed(2)}A12 12 0 ${d1-d0>180?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`};
+ let deg=(h%12)*30;if(deg>180)deg-=360;
+ el.innerHTML=`<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><path d="${arc(-150,150)}" fill="none" stroke="#3a3e4a" stroke-width="1.6"/><path d="${arc(-150,deg)}" fill="none" stroke="#ff2a1f" stroke-width="1.6"/><circle cx="13" cy="13" r="${r}" fill="#22252d" stroke="#0c0d10"/><line x1="13" y1="13" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+ el.setAttribute('title','ore '+h);
+});
+const tb=document.querySelector('.top');addEventListener('scroll',()=>tb.classList.toggle('v',scrollY>900),{passive:true});
+</script>
+</body>
+</html>

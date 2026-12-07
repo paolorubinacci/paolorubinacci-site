@@ -20,7 +20,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Orchestrazione originale: piano, chitarra, violino, 2 violoncelli, basso. Nel file il piano guida, gli archi entrano soprattutto nella parte centrale: archi bassi, alzali col pedale nelle sezioni dove ci sono."
+    "t": "Piano guida. Pedale archi basso, su nella parte centrale (verificato sulla base)."
    }
   },
   {
@@ -40,7 +40,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Footloose a Broadway: piano e synth (Doug Katsaros), violino, violoncello, fiati. Nel file piano metà del tempo, archi/synth a tratti: archi bassi o col pedale."
+    "t": "Piano metà del tempo, archi a tratti: pedale basso, lo alzi dove entrano (verificato sulla base)."
    }
   },
   {
@@ -59,8 +59,8 @@
     "vocals": "files/youll-be-in-my-heart-vocals.enc"
    },
    "nord": {
-    "p": "P3",
-    "t": "Nel file il piano quasi non c'è: chitarra e archi/orchestra portano tutto. P3 con Piano A spento all'inizio (solo archi), poi piano leggero a destra."
+    "p": "P4",
+    "t": "Nella base portano chitarra e archi, il piano quasi non c'è. Archi soli; accendi Piano A leggero quando serve. Pedale verso 3/4."
    }
   },
   {
@@ -78,8 +78,8 @@
     "vocals": "files/ugly-in-this-ugly-world-vocals.enc"
    },
    "nord": {
-    "p": "P2",
-    "t": "Everybody's Talking About Jamie. Nel file domina la chitarra, il piano appare solo verso la fine e c'è un tappeto di archi/synth nella parte centrale: suona soprattutto gli archi, piano leggero."
+    "p": "P4",
+    "t": "Archi nella parte centrale, piano solo verso la fine: accendi Piano A lì (verificato sulla base)."
    },
    "grid": "files/ugly-in-this-ugly-world-grid.enc"
   },
@@ -100,7 +100,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Ballata anni '60: nel file la parte «altro» (archi/fiati) c'è per ~3/4 del brano, il piano a tratti in terzinato. Archi un po' più alti del solito."
+    "t": "Archi per circa 3/4 del brano: pedale un po' più su del solito. Piano a tratti, in terzine (verificato sulla base)."
    }
   },
   {
@@ -120,7 +120,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Film 2008: Benny Andersson al piano e tastiere, chitarre e bouzouki. Nel file chitarra e «altro» sempre presenti, piano a tratti. Variante ABBA: nel Synth A prova gli archi Mellotron (nell'originale del 1973 c'erano mellotron, Moog e piano)."
+    "t": "Chitarra sempre presente, piano a tratti: archi bassi, pedale verso metà (verificato sulla base)."
    }
   },
   {
@@ -130,7 +130,7 @@
    "g": "Marika",
    "nord": {
     "p": "P2",
-    "t": "È «The Winner Takes It All» in francese (Mamma Mia!). Verificato sul tuo file: 0:00–0:30 piano e voce soli, archi spenti. Dalle 0:30 entra un tappeto di archi sotto il piano: alzali col pedale. Nel finale (da circa 3:30) il piano cala e portano archi e band: archi più presenti, piano leggero. P2."
+    "t": "0:00–0:30 pedale a zero (piano e voce). Dalle 0:30 archi su. Da circa 3:30 archi più presenti, piano leggero (verificato sulla base)."
    },
    "stems": {
     "mix": "files/la-loi-du-plus-fort-mix.enc",
@@ -159,7 +159,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Orchestrazione da camera, senza synth: piano + archi. Nel file il piano suona ~70% del brano. Se carichi lo Spitfire String Quintet, usalo come Synth A al posto dell'ensemble."
+    "t": "Da camera: piano circa il 70% del brano. Se carichi lo Spitfire String Quintet, mettilo nel Synth A al posto dell'ensemble."
    }
   },
   {
@@ -177,7 +177,7 @@
    },
    "nord": {
     "p": "P1",
-    "t": "Michel Berger: il piano guida tutto (~80% nel file); la parte «altro» è fatta di colpi brevi di synth, non archi tenuti. Piano solo, BRIGHT."
+    "t": "Il piano guida circa l'80% della base. Synth spenti (verificato sulla base)."
    },
    "g": "Marika"
   },
@@ -197,7 +197,7 @@
    },
    "nord": {
     "p": "P3",
-    "t": "Versione & Juliet: ballad lenta con sezione d'archi vera (violini, viola, violoncello) e il riff di piano originale. Nel file gli archi ci sono quasi sempre, più presenti del piano. Destra: riff e accordi di piano con archi; sinistra: archi tenuti."
+    "t": "Destra riff e accordi di piano, sinistra archi tenuti. Archi più presenti del piano: pedale alto. Synth B per archi anche a destra."
    },
    "grid": "files/baby-one-more-time-grid.enc"
   },
@@ -205,65 +205,105 @@
    "id": "grow-as-we-go",
    "t": "Grow As We Go",
    "a": "Ben Platt",
-   "g": "Maarten"
+   "g": "Maarten",
+   "nord": {
+    "p": "P2",
+    "t": "Provvisorio, senza base: nel disco ci sono piano, archi e organo. Piano protagonista, archi col pedale."
+   }
   },
   {
    "id": "thats-life",
    "t": "That's Life",
    "a": "",
-   "g": "Esther"
+   "g": "Esther",
+   "nord": {
+    "p": "P1",
+    "t": "Provvisorio, senza base: nel disco di Sinatra intro e riempitivi sono di organo Hammond. Accendi Synth B (organo) per intro e risposte."
+   }
   },
   {
    "id": "valerie",
    "t": "Valerie",
    "a": "",
-   "g": "Esther"
+   "g": "Esther",
+   "nord": {
+    "p": "P1",
+    "t": "Provvisorio, senza base: versione Ronson/Winehouse con fiati, chitarre e archi nel mix. Tu fai il piano, ritmico."
+   }
   },
   {
    "id": "part-of-your-world",
    "t": "Part of Your World",
    "a": "La sirenetta",
-   "g": "Esther"
+   "g": "Esther",
+   "nord": {
+    "p": "P4",
+    "t": "Provvisorio, senza base: ballata orchestrale. Archi protagonisti, accendi Piano A leggero per gli arpeggi."
+   }
   },
   {
    "id": "hopelessly-devoted-to-you",
    "t": "Hopelessly Devoted to You",
    "a": "Grease",
-   "g": "Esther"
+   "g": "Esther",
+   "nord": {
+    "p": "P2",
+    "t": "Provvisorio, senza base: ballata in 12/8, piano in terzine, archi tenuti col pedale."
+   }
   },
   {
    "id": "firework",
    "t": "Firework",
    "a": "Katy Perry",
-   "g": "Marika"
+   "g": "Marika",
+   "nord": {
+    "p": "P3",
+    "t": "Provvisorio, senza base: nell'originale gli archi fanno note corte ripetute. A sinistra staccato (Attack tutto a sinistra), piano a destra. Brano forte: margine col pedale."
+   }
   },
   {
    "id": "when-will-my-life-begin",
    "t": "When Will My Life Begin",
    "a": "Rapunzel",
-   "g": "Marika"
+   "g": "Marika",
+   "nord": {
+    "p": "P2",
+    "t": "Provvisorio, senza base: brano allegro con chitarra e orchestra. Piano leggero e ritmico, archi bassi."
+   }
   },
   {
    "id": "mamma-mia",
    "t": "Mamma Mia",
    "a": "ABBA",
-   "g": "Marika"
+   "g": "Marika",
+   "nord": {
+    "p": "P1",
+    "t": "Provvisorio, senza base: il riff staccato dell'intro è la firma del brano. Piano brillante, synth spenti. Brano forte: margine col tocco."
+   }
   },
   {
    "id": "dancing-queen",
    "t": "Dancing Queen",
    "a": "ABBA",
-   "g": "Tutti"
+   "g": "Tutti",
+   "nord": {
+    "p": "P2",
+    "t": "Provvisorio, senza base: piano (glissato iniziale) e archi. Il brano che chiede di più: pedale a fondo nei ritornelli, avvisa il fonico."
+   }
   },
   {
    "id": "i-wanna-dance-with-somebody",
    "t": "I Wanna Dance with Somebody",
    "a": "Whitney Houston",
-   "g": "Esther"
+   "g": "Esther",
+   "nord": {
+    "p": "P1",
+    "t": "Provvisorio, senza base: anni '80, accendi Synth A (pad o brass synth). Brano forte: margine col tocco."
+   }
   }
  ],
  "nord": {
-  "intro": "Proposta v2, da approvare. Tre programmi per tutti i brani. Il Nord Piano 5 ha 4 suoni in tutto (Piano A e B, Synth A e B): ognuno va a sinistra (LO), a destra (UP) o su tutta la tastiera, con un solo punto di split. Valori a ore (12 = metà corsa), da rifinire a orecchio. Consiglio forte: un pedale d'espressione sul Ctrl Ped, assegnato come Volume al solo layer archi: così dosi gli archi col piede senza cambiare programma.",
+  "intro": "Proposta v3, da provare. 4 programmi per tutti i 20 brani, nei posti A:11–A:14: stesso piano e stessi archi ovunque, volumi livellati sul piano di P1. In diretta: tasto programma, pedale archi, al massimo un tasto strato. Tutorial completo: paolorubinacci.com/prove/nord/",
   "programs": [
    {
     "id": "P1",
@@ -271,51 +311,39 @@
     "rows": [
      [
       "Piano A",
-      "Grand chiaro, versione Lrg/XL se c'è; tutta la tastiera"
-     ],
-     [
-      "Timbre",
-      "BRIGHT"
-     ],
-     [
-      "KB Touch",
-      "MEDIUM"
+      "Grand, tutta la tastiera, Timbre BRIGHT, Touch MEDIUM"
      ],
      [
       "String Resonance",
-      "ON, livello basso"
+      "ON, basso"
      ],
      [
-      "Pedal Noise",
+      "Soft Release, Pedal Noise",
       "OFF"
      ],
      [
-      "Soft Release",
-      "OFF"
-     ],
-     [
-      "Piano B, Synth A/B",
-      "OFF"
-     ],
-     [
-      "Amp/Comp (sul piano)",
+      "Amp/Comp (piani)",
       "COMP a ore 9"
      ],
      [
-      "EQ",
-      "Bass −3 dB · Mid −2 dB a ~400 Hz · Treble +1/+2 dB"
+      "Synth A (salvato spento)",
+      "Pad o brass synth anni '80: I Wanna Dance with Somebody"
+     ],
+     [
+      "Synth B (salvato spento)",
+      "Organo, se c'è nella libreria: That's Life"
+     ],
+     [
+      "EQ (tutti gli strati)",
+      "Bass −3 dB · Mid −2 dB a ~300–400 Hz · Treble +1 dB"
      ],
      [
       "Reverb",
       "ROOM, DARK, Dry/Wet a ore 9"
      ],
      [
-      "Delay, Mod",
-      "OFF"
-     ],
-     [
       "Livello",
-      "Piano a 2/3; stesso volume percepito in P1, P2, P3"
+      "Piano A a circa 2/3: riferimento per tutti"
      ]
     ]
    },
@@ -325,47 +353,57 @@
     "rows": [
      [
       "Base",
-      "Copia di P1, Timbre del piano MID"
+      "Copia di P1"
      ],
      [
-      "Synth A",
-      "Archi d'ensemble legato, microfono vicino (Symphobia «…Cls», in alternativa OrchStrings Legato); tutta la tastiera"
+      "Piano A",
+      "Timbre MID, livello un po' sotto P1"
      ],
      [
-      "Attack",
-      "ore 10–11: gli archi entrano dietro l'attacco del piano"
+      "Synth A: archi",
+      "Tutta la tastiera · Attack ore 10–11 · Release ore 12:30–1 · Dynamics 1 · SOFT · Unison e Vibrato OFF · Sustain ON"
      ],
      [
-      "Decay/Release",
-      "ore 1: breve coda dopo il rilascio"
+      "Pedale",
+      "Shift+Dynamics: pedale sui synth; LEVEL archi = massimo"
      ],
      [
-      "Dynamics",
-      "1"
+      "Reverb",
+      "STAGE, DARK, Dry/Wet a ore 10"
      ],
      [
-      "Timbre (archi)",
-      "SOFT"
+      "In diretta",
+      "Pedale archi; tasto Piano A per toglierlo"
+     ]
+    ]
+   },
+   {
+    "id": "P3",
+    "name": "P3 · Split: archi a sinistra, piano a destra",
+    "rows": [
+     [
+      "Split",
+      "C4, X-Fade OFF"
      ],
      [
-      "Unison",
-      "OFF"
+      "Synth A: archi",
+      "Solo LO (sinistra) · Attack ore 9–10 · Dynamics 2 · Timbre normale · Sustain OFF · Octave +1 se serve"
      ],
      [
-      "Vibrato",
-      "OFF (già nei campioni)"
+      "Synth B (salvato spento)",
+      "Stessi archi, solo UP (destra), livello basso"
      ],
      [
-      "Sustain (Shift+Timbre)",
-      "ON"
+      "Piano A",
+      "Solo UP (destra), Timbre MID, livello come P2"
      ],
      [
-      "Livello archi",
-      "Circa 6–8 dB sotto il piano"
+      "Livelli",
+      "Archi e piano alla pari"
      ],
      [
-      "Pedale (se ce l'hai)",
-      "Ctrl Ped = Volume solo su Synth A"
+      "Pedale",
+      "Sui synth"
      ],
      [
       "Reverb",
@@ -374,56 +412,32 @@
     ]
    },
    {
-    "id": "P3",
-    "name": "P3 · Archi a sinistra, piano + archi a destra",
+    "id": "P4",
+    "name": "P4 · Archi da soli",
     "rows": [
      [
-      "Split",
-      "KB Split a C4 (Do centrale), X-Fade OFF"
+      "Synth A: archi",
+      "Tutta la tastiera · Attack ore 9–10 · Dynamics 2 · Timbre normale · Sustain ON"
      ],
      [
-      "Synth A",
-      "Stessi archi di P2, TUTTA la tastiera: la sinistra suona solo archi, la destra piano + archi"
+      "Piano A (salvato spento)",
+      "Timbre SOFT o MID, livello basso: arpeggi e momenti leggeri"
      ],
      [
-      "Attack (archi)",
-      "ore 9–10: più pronti, perché a sinistra li suoni da soli"
+      "Staccato",
+      "Attack tutto a sinistra e suona corto"
      ],
      [
-      "Decay/Release",
-      "ore 1"
-     ],
-     [
-      "Dynamics (archi)",
-      "2: rispondono al tocco"
-     ],
-     [
-      "Timbre (archi)",
-      "normale (né Soft né Bright)"
-     ],
-     [
-      "Piano A",
-      "Solo UP (destra), Timbre MID, livello un po' sotto P1"
-     ],
-     [
-      "Synth B (facoltativo)",
-      "Gli stessi archi in versione «Amb» o un secondo ensemble, tutta la tastiera, molto basso: più corpo nelle ballad"
-     ],
-     [
-      "Livelli",
-      "Archi e piano alla pari"
-     ],
-     [
-      "Solo archi",
-      "Spegni Piano A (un tasto): orchestra su tutta la tastiera"
-     ],
-     [
-      "Pedale (se ce l'hai)",
-      "Ctrl Ped = Volume su Synth A"
+      "Pedale",
+      "Sui synth"
      ],
      [
       "Reverb",
       "STAGE, DARK, Dry/Wet a ore 10"
+     ],
+     [
+      "Livello",
+      "Archi alla stessa altezza percepita del piano di P1"
      ]
     ]
    }

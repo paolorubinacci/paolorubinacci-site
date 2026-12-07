@@ -336,7 +336,7 @@ const allSongs=()=>DATA.songs.concat(ST.local.map(s=>Object.assign({local:1},s))
 let q='';
 const PROG=id=>((DATA.nord||{}).programs||[]).find(p=>p.id===id);
 const progHtml=(P,open,extra)=>`<details class="nd"${open?' open':''}><summary><b>${esc(P.id)}</b><span>${esc(P.name.replace(/^P\d · /,''))}${extra?' — '+esc(extra):''}</span><i>parametri</i></summary><table>${P.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></details>`;
-$('#nbtn').addEventListener('click',()=>{const b=$('#nordall');if(!b.classList.contains('hide')){b.classList.add('hide');return}const N=DATA.nord;if(!N)return;b.innerHTML=`<p class="load">${esc(N.intro)}</p>`+N.programs.map(P=>progHtml(P,false)).join('');b.classList.remove('hide')});
+$('#nbtn').addEventListener('click',()=>{const b=$('#nordall');if(!b.classList.contains('hide')){b.classList.add('hide');return}const N=DATA.nord;if(!N)return;b.innerHTML=`<p class="load">${esc(N.intro.replace(/ Tutorial completo:.*$/,''))}</p><p class="load"><a href="nord/" style="color:var(--acc);font-weight:600">Tutorial Nord: archi e volumi →</a></p>`+N.programs.map(P=>progHtml(P,false)).join('');b.classList.remove('hide')});
 const GC={Tutti:'#ff5a3c'},PAL=['#39d4c4','#ffc23d','#b48cff','#5aa9ff','#ff7ab6'];
 function gcol(g){if(!g)return 'var(--mute)';if(GC[g])return GC[g];const L=[...new Set(allSongs().map(s=>s.g).filter(x=>x&&!GC[x]))].sort();return PAL[L.indexOf(g)%PAL.length]}
 async function renderList(){
