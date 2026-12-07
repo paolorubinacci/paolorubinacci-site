@@ -20,7 +20,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Piano guida. Pedale archi basso, su nella parte centrale (verificato sulla base)."
+    "t": "Piano guida. Parti con Synth A spento, accendilo dove entrano gli archi (parte centrale). Verificato sulla base."
    }
   },
   {
@@ -40,7 +40,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Piano metà del tempo, archi a tratti: pedale basso, lo alzi dove entrano (verificato sulla base)."
+    "t": "Piano metà del tempo, archi a tratti: Synth A acceso solo nelle sezioni dove ci sono. Verificato sulla base."
    }
   },
   {
@@ -60,7 +60,7 @@
    },
    "nord": {
     "p": "P4",
-    "t": "Nella base portano chitarra e archi, il piano quasi non c'è. Archi soli; accendi Piano A leggero quando serve. Pedale verso 3/4."
+    "t": "Nella base portano chitarra e archi, il piano quasi non c'è. Archi soli; accendi Piano A leggero quando serve."
    }
   },
   {
@@ -100,7 +100,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Archi per circa 3/4 del brano: pedale un po' più su del solito. Piano a tratti, in terzine (verificato sulla base)."
+    "t": "Archi per circa 3/4 del brano: Synth A acceso quasi sempre. Piano a tratti, in terzine. Verificato sulla base."
    }
   },
   {
@@ -120,7 +120,7 @@
    },
    "nord": {
     "p": "P2",
-    "t": "Chitarra sempre presente, piano a tratti: archi bassi, pedale verso metà (verificato sulla base)."
+    "t": "Chitarra sempre presente, piano a tratti: archi bassi, poche note lunghe. Verificato sulla base."
    }
   },
   {
@@ -130,7 +130,7 @@
    "g": "Marika",
    "nord": {
     "p": "P2",
-    "t": "0:00–0:30 pedale a zero (piano e voce). Dalle 0:30 archi su. Da circa 3:30 archi più presenti, piano leggero (verificato sulla base)."
+    "t": "0:00–0:30 Synth A spento (piano e voce), lo accendi alle 0:30. Da circa 3:30 archi più presenti: l'unico brano col pedale, crescendo lento nella metà alta della corsa. Verificato sulla base."
    },
    "stems": {
     "mix": "files/la-loi-du-plus-fort-mix.enc",
@@ -197,7 +197,7 @@
    },
    "nord": {
     "p": "P3",
-    "t": "Destra riff e accordi di piano, sinistra archi tenuti. Archi più presenti del piano: pedale alto. Synth B per archi anche a destra."
+    "t": "Destra riff e accordi di piano, sinistra archi tenuti. Archi più presenti del piano: accendi Synth B per averli anche a destra."
    },
    "grid": "files/baby-one-more-time-grid.enc"
   },
@@ -208,7 +208,7 @@
    "g": "Maarten",
    "nord": {
     "p": "P2",
-    "t": "Provvisorio, senza base: nel disco ci sono piano, archi e organo. Piano protagonista, archi col pedale."
+    "t": "Provvisorio, senza base: nel disco ci sono piano, archi e organo. Piano protagonista; Synth A acceso quando il brano si apre."
    }
   },
   {
@@ -218,7 +218,7 @@
    "g": "Esther",
    "nord": {
     "p": "P1",
-    "t": "Provvisorio, senza base: nel disco di Sinatra intro e riempitivi sono di organo Hammond. Accendi Synth B (organo) per intro e risposte."
+    "t": "Provvisorio, senza base: nel disco di Sinatra intro e riempitivi sono di organo Hammond. Prova il tuo organo scaricato su Synth B; se non convince, solo piano."
    }
   },
   {
@@ -248,7 +248,7 @@
    "g": "Esther",
    "nord": {
     "p": "P2",
-    "t": "Provvisorio, senza base: ballata in 12/8, piano in terzine, archi tenuti col pedale."
+    "t": "Provvisorio, senza base: ballata in 12/8, piano in terzine, archi tenuti (Synth A acceso dal primo ritornello)."
    }
   },
   {
@@ -258,7 +258,7 @@
    "g": "Marika",
    "nord": {
     "p": "P3",
-    "t": "Provvisorio, senza base: nell'originale gli archi fanno note corte ripetute. A sinistra staccato (Attack tutto a sinistra), piano a destra. Brano forte: margine col pedale."
+    "t": "Provvisorio, senza base: nell'originale gli archi fanno note corte ripetute. A sinistra staccato (Attack tutto a sinistra), piano a destra. Brano forte: margine col tocco."
    }
   },
   {
@@ -288,7 +288,7 @@
    "g": "Tutti",
    "nord": {
     "p": "P2",
-    "t": "Provvisorio, senza base: piano (glissato iniziale) e archi. Il brano che chiede di più: pedale a fondo nei ritornelli, avvisa il fonico."
+    "t": "Provvisorio, senza base: piano (glissato iniziale) e archi. Il brano che chiede di più: tocco pieno nei ritornelli, avvisa il fonico."
    }
   },
   {
@@ -303,7 +303,7 @@
   }
  ],
  "nord": {
-  "intro": "Proposta v3, da provare. 4 programmi per tutti i 20 brani, nei posti A:11–A:14: stesso piano e stessi archi ovunque, volumi livellati sul piano di P1. In diretta: tasto programma, pedale archi, al massimo un tasto strato. Tutorial completo: paolorubinacci.com/prove/nord/",
+  "intro": "Proposta v3, da provare. 4 programmi per tutti i 20 brani, nei posti A:11–A:14: stesso piano e stessi archi ovunque, volumi livellati sul piano di P1. In diretta: tasto programma e tasti strato (Synth A per gli archi). Pedale di volume solo in P2 e solo in La loi du plus fort; negli altri brani resta fermo, tutto giù (= LEVEL salvato, che fa da tetto). Tutorial completo: paolorubinacci.com/prove/nord/",
   "programs": [
    {
     "id": "P1",
@@ -331,7 +331,7 @@
      ],
      [
       "Synth B (salvato spento)",
-      "Organo, se c'è nella libreria: That's Life"
+      "Organo scaricato, da provare per That's Life; se non convince, quel brano col piano"
      ],
      [
       "EQ (tutti gli strati)",
@@ -364,8 +364,8 @@
       "Tutta la tastiera · Attack ore 10–11 · Release ore 12:30–1 · Dynamics 1 · SOFT · Unison e Vibrato OFF · Sustain ON"
      ],
      [
-      "Pedale",
-      "Shift+Dynamics: pedale sui synth; LEVEL archi = massimo"
+      "Pedale (solo P2)",
+      "Shift+Dynamics: pedale sui synth. A riposo tutto giù = LEVEL salvato (tetto). Usato solo in La loi du plus fort"
      ],
      [
       "Reverb",
@@ -373,7 +373,7 @@
      ],
      [
       "In diretta",
-      "Pedale archi; tasto Piano A per toglierlo"
+      "Tasto Synth A per far entrare o uscire gli archi; tasto Piano A per il piano"
      ]
     ]
    },
@@ -403,7 +403,7 @@
      ],
      [
       "Pedale",
-      "Sui synth"
+      "Non assegnato"
      ],
      [
       "Reverb",
@@ -429,7 +429,7 @@
      ],
      [
       "Pedale",
-      "Sui synth"
+      "Non assegnato"
      ],
      [
       "Reverb",
