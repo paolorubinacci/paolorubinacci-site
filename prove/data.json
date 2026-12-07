@@ -66,7 +66,7 @@
   {
    "id": "ugly-in-this-ugly-world",
    "t": "Ugly in This Ugly World",
-   "a": "",
+   "a": "Everybody's Talking About Jamie",
    "g": "Maarten",
    "stems": {
     "mix": "files/ugly-in-this-ugly-world-mix.enc",
@@ -80,7 +80,8 @@
    "nord": {
     "p": "P2",
     "t": "Everybody's Talking About Jamie. Nel file domina la chitarra, il piano appare solo verso la fine e c'è un tappeto di archi/synth nella parte centrale: suona soprattutto gli archi, piano leggero."
-   }
+   },
+   "grid": "files/ugly-in-this-ugly-world-grid.enc"
   },
   {
    "id": "it-takes-two",
