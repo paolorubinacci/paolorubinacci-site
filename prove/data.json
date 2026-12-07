@@ -388,8 +388,8 @@
       "ROOM, DARK, Dry/Wet a ore 9"
      ],
      [
-      "Livello",
-      "Piano A ore 2 = riferimento (picchi −12 dB sulla H6) · Synth A ore 11 · Synth B ore 1:30"
+      "Livello (dB sul display)",
+      "Piano A −4 dB · Synth A −14 dB · Synth B −10 dB (picchi −12 dB sulla H6)"
      ]
     ]
    },
@@ -407,7 +407,7 @@
      ],
      [
       "Synth A: archi",
-      "Tutta la tastiera · Attack ore 10–11 · Release ore 12:30–1 · Dynamics 1 · SOFT · Unison e Vibrato OFF · Sustain ON"
+      "Tutta la tastiera · parti dall'envelope che il Nord carica col campione, poi Attack ~150 ms · Release ~0,6 s · Dynamics 1 · SOFT · Unison e Vibrato OFF · Sustain ON"
      ],
      [
       "Pedale (solo P2)",
@@ -423,7 +423,7 @@
      ],
      [
       "Livelli",
-      "Piano ore 1:30 · archi ore 11:30 (6–8 dB sotto il piano) · insieme −12 dB come P1"
+      "Piano A −6 dB · archi −14 dB (8 dB sotto il piano) · insieme picchi −12 dB come P1"
      ],
      [
       "Sustain",
@@ -441,7 +441,7 @@
      ],
      [
       "Synth A: archi",
-      "Solo LO (sinistra) · Attack ore 9–10 · Dynamics 2 · Timbre normale · Sustain OFF · Octave +1 se serve"
+      "Solo LO (sinistra) · Attack ~80 ms · Release ~0,4 s · Dynamics 2 · Timbre normale · Sustain OFF · Octave +1 se serve"
      ],
      [
       "Synth B (salvato spento)",
@@ -453,7 +453,7 @@
      ],
      [
       "Livelli",
-      "Piano destra ore 2 (−12 dB) · archi sinistra ore 1 (−14 dB) · Synth B ore 10:30"
+      "Piano destra −4 dB · archi sinistra −8 dB · Synth B −8 dB (corno per Honey Honey)"
      ],
      [
       "Pedale",
@@ -475,7 +475,7 @@
     "rows": [
      [
       "Synth A: archi",
-      "Tutta la tastiera · Attack ore 9–10 · Dynamics 2 · Timbre normale · Sustain ON"
+      "Tutta la tastiera · Attack ~80 ms (staccato: 0) · Release ~0,5 s · Dynamics 2 · Timbre normale · Sustain ON"
      ],
      [
       "Piano A (salvato spento)",
@@ -495,7 +495,7 @@
      ],
      [
       "Livello",
-      "Archi ore 1:30 (−14 dB) · Piano A pronto ore 11"
+      "Archi −4 dB · Piano A pronto −12 dB"
      ]
     ]
    }
