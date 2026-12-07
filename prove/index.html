@@ -862,9 +862,8 @@ const S=[];const add=(sec,n,min,id,r)=>S.push({k:(r?r+':':'')+(id||n),sec,n,d:mi
 add('Ripartenza','Caffè e pranzo (Uber Eats)',100);
 R1.slice(0,7).forEach((id,i)=>add(i<2?'Metronomo':'Ripasso',null,i<2?25:11,id,1));
 add('Pausa','Cena (e spesa)',165);
-add('Programmi Nord · priorità','Dancing Queen: archi naturali',20);add('Programmi Nord · priorità','Honey Honey: corno inglese',15);add('Programmi Nord · priorità','Livelli rapidi',5);
-R1.slice(7).forEach(id=>add('Ripasso',null,10,id,1));
-add('Programmi Nord','Pedale e livelli con la H6',20);
+R1.slice(7).forEach(id=>add('Brani nuovi, passaggio veloce',null,6,id,1));
+add('Programmi Nord','Costruire P1–P4',45);add('Programmi Nord','Banco di prova: Dancing Queen (archi)',15);add('Programmi Nord','Banco di prova: Honey Honey (corno)',15);add('Programmi Nord','Livelli con la H6',15);
 R2.forEach(id=>add('Secondo giro · una take',null,95/R2.length,id,2));
 let a=START;S.forEach(x=>{x.ps=a;a+=x.d;x.pe=a});
 const PEND=a;
