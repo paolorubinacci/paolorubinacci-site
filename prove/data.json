@@ -131,6 +131,15 @@
    "nord": {
     "p": "P2",
     "t": "È «The Winner Takes It All» in francese (Mamma Mia!). Ballata guidata dal piano con archi: P2. Senza la base non ho potuto verificare il tuo file."
+   },
+   "stems": {
+    "mix": "files/la-loi-du-plus-fort-mix.enc",
+    "bass": "files/la-loi-du-plus-fort-bass.enc",
+    "drums": "files/la-loi-du-plus-fort-drums.enc",
+    "guitar": "files/la-loi-du-plus-fort-guitar.enc",
+    "other": "files/la-loi-du-plus-fort-other.enc",
+    "piano": "files/la-loi-du-plus-fort-piano.enc",
+    "vocals": "files/la-loi-du-plus-fort-vocals.enc"
    }
   },
   {
