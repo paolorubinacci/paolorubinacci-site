@@ -193,7 +193,7 @@ html,body,button,input,#pl,#pl *,#p-met,#p-met *{touch-action:manipulation}
 </head>
 <body>
 <div id="cb" class="hide"><div class="wrap"><span class="s" id="cbS">0:00</span><span class="n"><small id="cbL">Crono</small><span id="cbN"></span></span><span class="t" id="cbT"></span></div></div>
-<div id="cp"><div class="wrap"><div class="hd"><b>Crono prove · lunedì 7/12</b><button class="x" id="cX" aria-label="Chiudi">✕</button></div><div class="cols"><section><div class="lab">Tempo guadagnato</div><div class="big" id="cS"></div><div class="nt" id="cSn"></div><div class="two"><div><small>Ti resta fino alle 00:00</small><b id="cL"></b></div><div><small>A letto, se continui così</small><b id="cB"></b></div></div><div id="cNow"><div class="cs" id="cC"></div><h3 id="cN"></h3><div class="pv" id="cP"></div><div class="tm" id="cT"></div><div class="br"><i id="cBar"></i></div><div class="bt"><button id="cF">Fatto ✓</button><button id="cO">Apri</button><button id="cU">Annulla</button></div><div class="hint" id="cH"></div></div></section><ol id="cList"></ol></div></div></div>
+<div id="cp"><div class="wrap"><div class="hd"><b>Crono prove · lunedì 7/12 (rifatto alle 21:40)</b><button class="x" id="cX" aria-label="Chiudi">✕</button></div><div class="cols"><section><div class="lab">Tempo guadagnato</div><div class="big" id="cS"></div><div class="nt" id="cSn"></div><div class="two"><div><small>Ti resta fino alle 02:00</small><b id="cL"></b></div><div><small>A letto, se continui così</small><b id="cB"></b></div></div><div id="cNow"><div class="cs" id="cC"></div><h3 id="cN"></h3><div class="pv" id="cP"></div><div class="tm" id="cT"></div><div class="br"><i id="cBar"></i></div><div class="bt"><button id="cF">Fatto ✓</button><button id="cO">Apri</button><button id="cU">Annulla</button></div><div class="hint" id="cH"></div></div></section><ol id="cList"></ol></div></div></div>
 <div id="list" class="wrap">
  <header class="top">
   <div class="brand"><h1><i class="rec"></i>Sala prove</h1><small>Paolo Rubinacci</small></div>
@@ -854,15 +854,17 @@ window.addEventListener('pageshow',e=>{if(e.persisted){lastData=0;refreshData()}
 
 /* ---------- Crono prove: lunedì 7/12 (segue i «Fatto» dei brani) ---------- */
 (()=>{
-const START=new Date('2026-12-07T16:20:00+01:00').getTime(),BED=new Date('2026-12-08T00:00:00+01:00').getTime(),UNTIL=new Date('2026-12-08T09:00:00+01:00').getTime(),M=60000;
+const START=new Date('2026-12-07T16:20:00+01:00').getTime(),BED=new Date('2026-12-08T02:00:00+01:00').getTime(),UNTIL=new Date('2026-12-08T09:00:00+01:00').getTime(),M=60000;
 if(Date.now()>UNTIL)return;
 const R1=['burn','la-loi-du-plus-fort','honey-honey','thats-life','when-will-my-life-begin','mamma-mia','dancing-queen','firework','part-of-your-world','hopelessly-devoted-to-you','valerie','i-wanna-dance-with-somebody'];
 const R2=[...R1,'moving-too-fast','i-cant-stand-still','youll-be-in-my-heart','ugly-in-this-ugly-world','it-takes-two','resiste','baby-one-more-time'];
 const S=[];const add=(sec,n,min,id,r)=>S.push({k:(r?r+':':'')+(id||n),sec,n,d:min*M,id,r});
 add('Ripartenza','Caffè e pranzo (Uber Eats)',100);
-R1.forEach((id,i)=>add(i<2?'Metronomo':'Ripasso',null,i<2?25:11,id,1));
-add('Pausa','Cena',20);
-add('Programmi Nord','Controllo del pedale',5);add('Programmi Nord','Scelta di piano e archi',10);add('Programmi Nord','I 4 programmi',30);add('Programmi Nord','Livelli con la H6 (cap. 7)',35);
+R1.slice(0,7).forEach((id,i)=>add(i<2?'Metronomo':'Ripasso',null,i<2?25:11,id,1));
+add('Pausa','Cena (e spesa)',165);
+add('Programmi Nord · priorità','Dancing Queen: archi naturali',20);add('Programmi Nord · priorità','Honey Honey: corno inglese',15);add('Programmi Nord · priorità','Livelli rapidi',5);
+R1.slice(7).forEach(id=>add('Ripasso',null,10,id,1));
+add('Programmi Nord','Pedale e livelli con la H6',20);
 R2.forEach(id=>add('Secondo giro · una take',null,95/R2.length,id,2));
 let a=START;S.forEach(x=>{x.ps=a;a+=x.d;x.pe=a});
 const PEND=a;

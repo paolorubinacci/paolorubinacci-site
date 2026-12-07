@@ -325,7 +325,7 @@
    "g": "Tutti",
    "nord": {
     "p": "P2",
-    "t": "Verificato sulla base: piano nel glissato iniziale, a tratti e pieno nell'ultimo minuto; archi quasi sempre. Synth A acceso. Tocco pieno nei ritornelli, mai sopra il tetto; avvisa il fonico."
+    "t": "Archi quasi sempre presenti, piano nel glissato iniziale, a tratti e pieno nell'ultimo minuto (verificato sulla base). Archi naturali: Dynamics 2 (tocco leggero = archi più morbidi), Attack ore 10, Release ore 1 così le note si legano, Vibrato e Unison OFF (i campioni hanno già il loro vibrato). Suona come una sezione: accordi aperti, linea in alto che canta, dita legate, cambia il sustain a ogni accordo, niente ottave raddoppiate nel grave. Avvisa il fonico."
    },
    "stems": {
     "mix": "files/dancing-queen-mix.enc",
