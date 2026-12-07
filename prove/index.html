@@ -90,6 +90,7 @@ ol.songs button{width:100%;display:flex;align-items:baseline;gap:10px;padding:14
 .take{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #2a2e3a;font-size:13px}.take b{flex:1;font-weight:500}.take b small{color:var(--barM);margin-left:6px;font-weight:400}.take.cur b{color:#ff7a66}
 .lat{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin:4px 0}.lat small{color:var(--barM);font-weight:400}
 .mectl{border-top:1px solid #2a2e3a;border-bottom:1px solid #2a2e3a;padding:6px 0;margin:6px 0}.mectl .row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}.mectl .row>span{width:62px;color:var(--barM)}.mectl input{flex:1;min-width:60px}.mectl .nd{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.syn button{font:600 12px var(--sans);color:#ff7a66;padding:8px 0;letter-spacing:.04em}
 .syn{font-size:11px;color:#8a90a0;letter-spacing:.04em;margin:18px 0 0;min-height:14px}
 .prog{height:3px;background:#2a2e3a;margin:6px 0}.prog i{display:block;height:100%;background:var(--acc);width:0}
 .panel{display:none;border-top:1px solid #2a2e3a;margin-top:6px;padding-top:10px;max-height:46vh;overflow:auto}
@@ -251,14 +252,15 @@ const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.
 const b64d=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
 async function enc(u8){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,u8)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o}
 function GH(p,o={}){return fetch('https://api.github.com/repos/'+SY.repo+'/contents/'+p,Object.assign({cache:'no-store'},o,{headers:Object.assign({Authorization:'Bearer '+SY.tok,Accept:'application/vnd.github+json'},o.headers||{})}))}
-async function ghMeta(p){const r=await GH(p);if(r.status===404)return null;if(!r.ok)throw new Error('gh '+r.status);return r.json()}
+const ghErr=r=>{const e=new Error('gh '+r.status);e.status=r.status;return e};
+async function ghMeta(p){const r=await GH(p);if(r.status===404){if(!SY.ok){const t=await fetch('https://api.github.com/repos/'+SY.repo,{cache:'no-store',headers:{Authorization:'Bearer '+SY.tok}});if(!t.ok)throw ghErr(t);SY.ok=1}return null}if(!r.ok)throw ghErr(r);SY.ok=1;return r.json()}
 async function ghRaw(p){const r=await GH(p,{headers:{Accept:'application/vnd.github.raw'}});if(r.status===404)return null;if(!r.ok)throw new Error('gh '+r.status);return new Uint8Array(await r.arrayBuffer())}
 async function ghPut(p,u8,sha){const r=await GH(p,{method:'PUT',body:JSON.stringify({message:'sync',content:b64e(u8),sha:sha||undefined})});if(!r.ok){const e=new Error('put '+r.status);e.status=r.status;throw e}return (await r.json()).content.sha}
 async function ghDel(p){const m=await ghMeta(p).catch(()=>null);if(!m)return;await GH(p,{method:'DELETE',body:JSON.stringify({message:'sync',sha:m.sha})})}
-function synUI(){const e=$('#syn');if(e)e.textContent=SY.status}
+function synUI(){const e=$('#syn');if(!e)return;if(!SY.on&&DATA&&DATA.sync&&!KEY){e.innerHTML='<button id="synpw">☁ Inserisci la password per sincronizzare</button>';return}e.textContent=SY.status||(SY.on?'☁ Sincronizzo…':'')}
 async function syncInit(){
  if(SY.on||!KEY||!DATA.sync)return;
- try{const j=JSON.parse(new TextDecoder().decode(await dec(b64d(DATA.sync).buffer)));SY.tok=j.tok;SY.repo=j.repo;SY.on=true}catch(e){return}
+ try{const j=JSON.parse(new TextDecoder().decode(await dec(b64d(DATA.sync).buffer)));SY.tok=j.tok;SY.repo=j.repo;SY.on=true;synUI()}catch(e){return}
  stamp();await sync();
  // file già registrati o caricati su questo telefono prima della sincronizzazione
  try{const d=await db(),keys=await new Promise(ok=>{const r=d.transaction('f').objectStore('f').getAllKeys();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([])});
@@ -277,7 +279,7 @@ async function sync(){
   if(localChanged){unflat(ST,D);ST._m=M;try{localStorage.setItem(SNAP,JSON.stringify(D));localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}syncApplied()}else{ST._m=M;try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
   if(remoteChanged)await ghPut('state.enc',await enc(new TextEncoder().encode(JSON.stringify({m:M,d:D}))),meta&&meta.sha);
   SY.status='☁ Sincronizzato '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});synUI();break
- }catch(e){if(e.status===409||e.status===422)continue;SY.status='☁ Sincronizzazione non riuscita: riprovo più tardi';synUI();console.warn(e);break}}
+ }catch(e){if(e.status===409||e.status===422)continue;SY.status=e.status===401?'☁ Sincronizzazione bloccata: il token GitHub non è valido o è scaduto':e.status===404?'☁ Sincronizzazione bloccata: non trovo il repository prove-sync (o il token non può vederlo)':e.status===403?'☁ Sincronizzazione bloccata: il token non ha il permesso di scrivere (Contents: Read and write)':'☁ Sincronizzazione non riuscita ('+(e.status||'rete')+'): riprovo tra un minuto';synUI();console.warn(e);break}}
  SY.run=null;if(SY.again){SY.again=false;sync()}})();
  return SY.run}
 function syncApplied(){renderList();if(!CUR)return;const s=allSongs().find(x=>x.id===CUR.id);if(s)CUR=s;dnUI();
@@ -782,6 +784,7 @@ let pwRes=null;
 function askPw(){return new Promise(ok=>{pwRes=ok;$('#lock').classList.add('on');$('#pw').focus()})}
 $('#lockf').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#pw').value;if(await tryPw(pw)){ST.pw=pw;save();$('#lock').classList.remove('on');$('#pwerr').textContent='';pwRes&&pwRes()}else $('#pwerr').textContent='Password sbagliata.'});
 $('#lock').addEventListener('click',e=>{if(e.target.id==='lock'){$('#lock').classList.remove('on');pwRes&&pwRes()}});
+document.addEventListener('click',async e=>{if(e.target.id==='synpw'){await askPw();synUI()}});
 
 /* aggiorna la lista quando torni nell'app (così le novità arrivano senza chiuderla) */
 let lastData=Date.now();
@@ -796,7 +799,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
  try{const c=await caches.open('saladiprove-files');c.put('data.json',new Response(JSON.stringify(DATA)))}catch(e){}
  if(ST.pw&&DATA.check)await tryPw(ST.pw);
  try{await migGood()}catch(e){}
- await renderList();
+ await renderList();synUI();if(DATA.sync&&!KEY){await askPw();synUI()}
  const h=decodeURIComponent(location.hash.slice(1));if(h&&allSongs().some(s=>s.id===h))openSong(h);
 })();
 })();
