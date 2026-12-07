@@ -214,12 +214,22 @@
   {
    "id": "thats-life",
    "t": "That's Life",
-   "a": "",
+   "a": "Frank Sinatra",
    "g": "Esther",
    "nord": {
     "p": "P1",
     "t": "Provvisorio, senza base: nel disco di Sinatra intro e riempitivi sono di organo Hammond. Prova il tuo organo scaricato su Synth B; se non convince, solo piano."
-   }
+   },
+   "stems": {
+    "mix": "files/thats-life-mix.enc",
+    "bass": "files/thats-life-bass.enc",
+    "drums": "files/thats-life-drums.enc",
+    "guitar": "files/thats-life-guitar.enc",
+    "other": "files/thats-life-other.enc",
+    "piano": "files/thats-life-piano.enc",
+    "vocals": "files/thats-life-vocals.enc"
+   },
+   "key": "Mi♭"
   },
   {
    "id": "valerie",

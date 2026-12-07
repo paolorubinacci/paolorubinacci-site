@@ -186,6 +186,9 @@ input[type=range]{accent-color:#ff5a3c}
 #cp li.dn{color:var(--mute)}#cp li.dn .m{text-decoration:line-through}#cp li.cu{color:var(--acc);font-weight:600}
 #cp li.gh{display:block;border:0;padding-top:18px;font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 @media (min-width:900px){#cp .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}#cp ol{margin-top:22px}}
+
+html,body,button,input,#pl,#pl *,#p-met,#p-met *{touch-action:manipulation}
+#mtap{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -761,7 +764,7 @@ function mSet(b){M.bpm=Math.max(30,Math.min(260,Math.round(b)));if(CUR){ST.bpm[C
 $('#mgo').addEventListener('click',()=>M.on?mStop():mStart());
 document.getElementById('m-').addEventListener('click',()=>mSet(M.bpm-1));document.getElementById('m+').addEventListener('click',()=>mSet(M.bpm+1));
 let hold;['m-','m+'].forEach(id=>{const b=document.getElementById(id);b.addEventListener('pointerdown',()=>{hold=setTimeout(function r(){mSet(M.bpm+(id==='m+'?5:-5));hold=setTimeout(r,180)},450)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(hold)))});
-$('#mtap').addEventListener('click',()=>{const n=performance.now();M.tap=M.tap.filter(t=>n-t<2500);M.tap.push(n);if(M.tap.length>1){const d=(M.tap[M.tap.length-1]-M.tap[0])/(M.tap.length-1);mSet(60000/d)}});
+$('#mtap').addEventListener('touchend',e=>e.preventDefault(),{passive:false});$('#mtap').addEventListener('pointerdown',e=>{e.preventDefault();const n=performance.now();M.tap=M.tap.filter(t=>n-t<2500);M.tap.push(n);if(M.tap.length>1){const d=(M.tap[M.tap.length-1]-M.tap[0])/(M.tap.length-1);mSet(60000/d)}});
 document.querySelectorAll('[data-mb]').forEach(b=>b.addEventListener('click',()=>{M.beats=+b.dataset.mb;if(CUR){ST.beats[CUR.id]=M.beats;save()}mUI()}));
 $('#mv').addEventListener('input',e=>M.vol=+e.target.value);
 
