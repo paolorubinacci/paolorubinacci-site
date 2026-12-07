@@ -289,7 +289,13 @@
     "t": "Provvisorio, senza base: brano allegro con chitarra e orchestra. Piano leggero e ritmico, archi bassi."
    },
    "stems": {
-    "mix": "files/when-will-my-life-begin-mix.enc"
+    "mix": "files/when-will-my-life-begin-mix.enc",
+    "bass": "files/when-will-my-life-begin-bass.enc",
+    "drums": "files/when-will-my-life-begin-drums.enc",
+    "guitar": "files/when-will-my-life-begin-guitar.enc",
+    "other": "files/when-will-my-life-begin-other.enc",
+    "piano": "files/when-will-my-life-begin-piano.enc",
+    "vocals": "files/when-will-my-life-begin-vocals.enc"
    }
   },
   {
