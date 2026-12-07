@@ -141,6 +141,12 @@ input[type=range]{accent-color:#ff5a3c}
 #lock input{width:100%;border-bottom:1px solid var(--ink);padding:10px 0;font-size:17px}
 #lock button{margin-top:16px}
 .hide{display:none!important}
+.take b{font-weight:400}.take.good b{font-weight:700;color:var(--barT)}.take.good.cur b{color:#ff7a66}.take .gd{font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-right:6px}
+#ask{position:fixed;inset:0;z-index:60;background:rgba(8,9,13,.72);display:none;align-items:flex-end;justify-content:center;padding:0 0 calc(18px + var(--safe))}#ask.on{display:flex}
+#ask .bx{width:min(460px,calc(100% - 24px));background:var(--bar);border-top:3px solid var(--acc);padding:20px 20px 16px}
+#ask small{display:block;font:600 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--barM);margin-bottom:8px}
+#ask p{font:600 18px/1.3 var(--sans);color:var(--barT)}#ask p span{display:block;font:400 13px/1.4 var(--sans);color:var(--barM);margin-top:6px}
+#ask .bt{display:flex;gap:10px;margin-top:18px}#ask .bt button{flex:1;padding:14px;font:700 14px var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid #3a3f4d;color:var(--barT)}#ask .bt button.y{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 </head>
 <body>
@@ -166,6 +172,7 @@ input[type=range]{accent-color:#ff5a3c}
 
 <div id="fs"></div>
 <button id="fsx" aria-label="Chiudi schermo intero">✕</button>
+<div id="ask" role="dialog" aria-modal="true"><div class="bx"><small id="askS"></small><p id="askQ"></p><div class="bt"><button id="askN">No</button><button class="y" id="askY">Sì</button></div></div></div>
 
 <div id="pl">
  <div class="wrap">
@@ -268,7 +275,7 @@ async function renderList(){
  $('#songs').innerHTML=L.length?G.map(g=>{const r=L.map((s,i)=>[s,i]).filter(([s])=>(s.g||'')===g);const nd=r.filter(([s])=>(ST.done||{})[s.id]).length;return (G.length>1?`<li class="gh" style="--gc:${gcol(g)}">${esc(g||'Altri brani')}<span>${nd}/${r.length}</span></li>`:'')+r.map(([s,i])=>row(s,i)).join('')}).join(''):
   `<li class="empty">${q?'Nessun brano trovato.':'Ancora nessun brano: aggiungine uno con «+ Brano», oppure dimmi quali mettere.'}</li>`;
 }
-$('#songs').addEventListener('click',e=>{const c=e.target.closest('[data-ck]');if(c){ST.done=ST.done||{};const i=c.dataset.ck;if(ST.done[i])delete ST.done[i];else ST.done[i]=1;save();renderList();return}const b=e.target.closest('[data-id]');if(b)openSong(b.dataset.id)});
+$('#songs').addEventListener('click',e=>{const c=e.target.closest('[data-ck]');if(c){ST.done=ST.done||{};const i=c.dataset.ck;if(ST.done[i]){delete ST.done[i];save();renderList()}else{ST.done[i]=1;save();renderList();goodTake(i)}return}const b=e.target.closest('[data-id]');if(b)openSong(b.dataset.id)});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim();renderList()});
 $('#add').addEventListener('click',()=>{
  const t=prompt('Titolo del brano');if(!t||!t.trim())return;const a=prompt('Artista (facoltativo)')||'';
@@ -300,7 +307,7 @@ async function loadPdf(s){
  $('#full').classList.remove('hide');drawPdf(g);
 }
 function dnUI(){const d=CUR&&(ST.done||{})[CUR.id];$('#dn').textContent=d?'✓ Fatto':'Fatto';$('#dn').classList.toggle('on',!!d)}
-$('#dn').addEventListener('click',()=>{if(!CUR)return;ST.done=ST.done||{};if(ST.done[CUR.id])delete ST.done[CUR.id];else ST.done[CUR.id]=1;save();dnUI()});
+$('#dn').addEventListener('click',()=>{if(!CUR)return;ST.done=ST.done||{};if(ST.done[CUR.id]){delete ST.done[CUR.id];save();dnUI()}else{ST.done[CUR.id]=1;save();dnUI();goodTake(CUR.id)}});
 $('#full').addEventListener('click',()=>{const f=$('#fs');f.innerHTML='<div class="mine" style="display:none"></div>';f.classList.add('on');document.body.style.overflow='hidden';drawPdf(f)});
 $('#fsx').addEventListener('click',()=>{$('#fs').classList.remove('on');$('#fs').innerHTML='';document.body.style.overflow=''});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#fs').classList.contains('on'))drawPdf($('#fs'));else if(PDF)drawPdf($('#grid'))},250)});
@@ -525,7 +532,7 @@ function recPanel(){
    `<p class="note">Spegni prima in «Tracce» quello che suoni tu (es. piano e altro). Il microfono del telefono prende te e la cassa, poi tolgo la base dalla registrazione e la rimetto pulita sotto di te. Il ritardo del Bluetooth lo calcolo io.</p>`)+
   (me&&ct&&!RC.on&&!RC.busy?`<div class="mectl"><div class="row"><span>Tu</span><button class="chip" data-mm aria-pressed="${!me.mute}">${me.mute?'Spento':'Acceso'}</button><button class="chip" data-ms aria-pressed="${!!me.solo}">Solo tu</button><input type="range" min="0" max="2" step="0.05" value="${me.vol}" id="mevol" aria-label="Volume registrazione"></div>
    <div class="row"><span>A tempo</span><button class="chip" data-nd="-5" aria-label="Anticipa di 5 ms">◀ prima</button><b class="nd">${(ct.shift||0)>0?'+':''}${ct.shift||0} ms</b><button class="chip" data-nd="5" aria-label="Ritarda di 5 ms">dopo ▶</button>${ct.shift?'<button class="chip" data-nd="0">0</button>':''}</div></div>`:'')+
-  T.map(t=>`<div class="take${RC.cur===t.id?' cur':''}"><b>${esc(t.n)}<small>${fmt(t.dur)} · da ${fmt(t.off)} · ${t.mode==='cuffie'?'cuffie':'cassa, ritardo '+t.lag+' ms'}</small></b><button class="chip" data-tk="${t.id}">${RC.cur===t.id?'▶ Da capo':'Ascolta'}</button><button class="chip" data-dl="${t.id}">Scarica</button><button class="x" data-tx="${t.id}" aria-label="Elimina" style="color:var(--barM);padding:0 6px">✕</button></div>`).join('');
+  T.map(t=>`<div class="take${RC.cur===t.id?' cur':''}${t.good?' good':''}"><b>${t.good?'<span class="gd">★ Buona</span>':''}${esc(t.n)}<small>${fmt(t.dur)} · da ${fmt(t.off)} · ${t.mode==='cuffie'?'cuffie':'cassa, ritardo '+t.lag+' ms'}</small></b><button class="chip" data-tk="${t.id}">${RC.cur===t.id?'▶ Da capo':'Ascolta'}</button><button class="chip" data-dl="${t.id}">Scarica</button><button class="x" data-tx="${t.id}" aria-label="Elimina" style="color:var(--barM);padding:0 6px">✕</button></div>`).join('');
 }
 async function startRec(){
  if(RC.on||RC.busy)return;
@@ -604,9 +611,28 @@ $('#p-rec').addEventListener('click',async e=>{let b;
  if(e.target.closest('[data-ms]')){meSet(m=>{m.solo=!m.solo;if(m.solo)m.mute=false});return}
  if(b=e.target.closest('[data-tk]')){const id=b.dataset.tk;await loadTake(id);const t=takes().find(x=>x.id===id);E.pos=Math.max(0,effOff(t));stopAll();E.playing=false;await play();recPanel();return}
  if(b=e.target.closest('[data-dl]')){downloadTake(b.dataset.dl);return}
- if(b=e.target.closest('[data-tx]')){if(!confirm('Eliminare questa registrazione?'))return;const id=b.dataset.tx;await ddel(CUR.id+':take:'+id);ST.takes[CUR.id]=takes().filter(x=>x.id!==id);save();if(RC.cur===id){const w=E.playing;if(w)pause();E.tracks=E.tracks.filter(x=>x.k!=='me');RC.cur=null;E.dirty=true;if(w)play()}recPanel()}
+ if(b=e.target.closest('[data-tx]')){if(!await ask('Eliminare questa registrazione?','Take'))return;await delTakes(CUR.id,[b.dataset.tx]);recPanel()}
 });
 $('#p-rec').addEventListener('input',e=>{if(e.target.id==='mevol'&&meT()){meT().vol=+e.target.value;E.dirty=true;liveGains()}});
+
+/* take buona */
+function ask(q,sub,small){return new Promise(ok=>{$('#askS').textContent=small||'';$('#askQ').innerHTML=esc(q)+(sub?`<span>${esc(sub)}</span>`:'');const m=$('#ask');m.classList.add('on');const end=v=>{m.classList.remove('on');$('#askY').onclick=$('#askN').onclick=null;ok(v)};$('#askY').onclick=()=>end(true);$('#askN').onclick=()=>end(false)})}
+async function delTakes(sid,ids){
+ for(const id of ids)await ddel(sid+':take:'+id);
+ ST.takes[sid]=(ST.takes[sid]||[]).filter(x=>!ids.includes(x.id));save();
+ if(CUR&&CUR.id===sid&&ids.includes(RC.cur)){const w=E.playing;if(w)pause();E.tracks=E.tracks.filter(x=>x.k!=='me');RC.cur=null;E.dirty=true;if(w)play()}}
+function isFull(t,len,T){if(!len){const mx=Math.max(0,...(T||[]).map(x=>x.dur||0));return mx>60?t.dur>=mx*.85:null}return (t.off<=8&&t.off+t.dur>=len-8)||t.dur>=len*.9}
+function pickGood(sid){const T=(ST.takes||{})[sid]||[];if(!T.length)return null;const len=(CUR&&CUR.id===sid&&E.dur)||(ST.len||{})[sid]||0;const byNum=T.slice().sort((a,b)=>(a.num||0)-(b.num||0)),last=byNum[byNum.length-1],fulls=byNum.filter(t=>isFull(t,len,T));return {T,len,last,c:fulls.length?fulls[fulls.length-1]:last}}
+/* una volta sola: brani già segnati come fatti -> ultima take buona, le altre eliminate */
+async function migGood(){if(ST.mig1)return;ST.mig1=1;for(const sid of Object.keys(ST.done||{})){const P=pickGood(sid);if(!P)continue;P.T.forEach(t=>{t.good=t.id===P.c.id});await delTakes(sid,P.T.filter(t=>t.id!==P.c.id).map(t=>t.id))}save()}
+async function goodTake(sid){
+ const P=pickGood(sid);if(!P)return;const {T,len,last,c}=P,f=isFull(c,len,T);
+ const info=fmt(c.dur)+(f===true?' · brano intero':f===false?' · solo una parte del brano':'')+(c!==last?' · è l\'ultima registrata per intero':'');
+ if(!await ask(`Salvare la ${c.n.split(' · ')[0]} come take buona?`,info,'Brano fatto'))return;
+ T.forEach(t=>{t.good=t.id===c.id});save();
+ const others=T.filter(t=>t.id!==c.id).map(t=>t.id);
+ if(others.length&&await ask(others.length===1?'Eliminare l\'altra take?':`Eliminare le altre ${others.length} take?`,'Resta solo la take buona.','Take'))await delTakes(sid,others);
+ if(CUR&&CUR.id===sid&&$('#p-rec').offsetParent)recPanel()}
 
 /* metronomo */
 const M={bpm:90,beats:4,vol:.7,on:false,next:0,n:0,timer:null,tap:[]};
@@ -644,7 +670,7 @@ async function loadAudio(s){
   try{const buf=await ctx.decodeAudioData(await get());const gn=ctx.createGain();gn.connect(ctx.destination);E.tracks.push({k,buf,g:gn,vol:1,mute:false,solo:false})}catch(e){}
   if(CUR!==s)return;
  }
- E.dur=Math.max(0,...E.tracks.map(t=>t.buf.duration));RC.cur=null;
+ E.dur=Math.max(0,...E.tracks.map(t=>t.buf.duration));RC.cur=null;if(E.dur){(ST.len=ST.len||{})[s.id]=E.dur;save()}
  if(!stemTracks().length)E.mode='mix';
  noAudioRow(s,!!loc);ui();
 }
@@ -701,6 +727,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
  try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});DATA=await r.json()}catch(e){try{const c=await caches.open('saladiprove-files');const r=await c.match('data.json');if(r)DATA=await r.json()}catch(_){}}
  try{const c=await caches.open('saladiprove-files');c.put('data.json',new Response(JSON.stringify(DATA)))}catch(e){}
  if(ST.pw&&DATA.check)await tryPw(ST.pw);
+ try{await migGood()}catch(e){}
  await renderList();
  const h=decodeURIComponent(location.hash.slice(1));if(h&&allSongs().some(s=>s.id===h))openSong(h);
 })();
