@@ -78,8 +78,8 @@
     "vocals": "files/ugly-in-this-ugly-world-vocals.enc"
    },
    "nord": {
-    "p": "P4",
-    "t": "Archi nella parte centrale, piano solo verso la fine: accendi Piano A lì (verificato sulla base)."
+    "p": "Sphere",
+    "t": "Programma Sphere (preset Nord: piano ambient con archi leggeri sotto), scelto da Paolo. Archi nella parte centrale, piano solo verso la fine: accendi Piano A lì (verificato sulla base)."
    },
    "grid": "files/ugly-in-this-ugly-world-grid.enc"
   },
@@ -129,8 +129,8 @@
    "a": "Mamma Mia! (versione francese)",
    "g": "Marika",
    "nord": {
-    "p": "P2",
-    "t": "0:00–0:30 Synth A spento (piano e voce), lo accendi alle 0:30. Da circa 3:30 archi più presenti: l'unico brano col pedale, crescendo lento nella metà alta della corsa. Verificato sulla base."
+    "p": "Sphere",
+    "t": "Programma Sphere (preset Nord: piano ambient con archi leggeri sotto), scelto da Paolo. 0:00–0:30 Synth A spento (piano e voce), lo accendi alle 0:30. Da circa 3:30 archi più presenti: l'unico brano col pedale, crescendo lento nella metà alta della corsa. Verificato sulla base."
    },
    "stems": {
     "mix": "files/la-loi-du-plus-fort-mix.enc",
@@ -158,8 +158,8 @@
     "vocals": "files/burn-vocals.enc"
    },
    "nord": {
-    "p": "P2",
-    "t": "Da camera: piano circa il 70% del brano. Se carichi lo Spitfire String Quintet, mettilo nel Synth A al posto dell'ensemble."
+    "p": "Sphere",
+    "t": "Programma Sphere (preset Nord: piano ambient con archi leggeri sotto), scelto da Paolo. Da camera: piano circa il 70% del brano. Se carichi lo Spitfire String Quintet, mettilo nel Synth A al posto dell'ensemble."
    }
   },
   {
@@ -256,8 +256,8 @@
    "a": "La sirenetta",
    "g": "Esther",
    "nord": {
-    "p": "P4",
-    "t": "Provvisorio, senza base: ballata orchestrale. Archi protagonisti, accendi Piano A leggero per gli arpeggi."
+    "p": "Sphere",
+    "t": "Programma Sphere (preset Nord: piano ambient con archi leggeri sotto), scelto da Paolo. Provvisorio, senza base: ballata orchestrale. Archi protagonisti, accendi Piano A leggero per gli arpeggi."
    }
   },
   {
@@ -276,8 +276,8 @@
    "a": "Moulin Rouge",
    "g": "Marika",
    "nord": {
-    "p": "P2",
-    "t": "Verificato sulla base (versione Moulin Rouge): il piano porta da solo il primo minuto e mezzo, gli archi entrano verso 1:40 con la band. Synth A spento all'inizio, lo accendi lì. Finale forte: margine col tocco."
+    "p": "Sphere",
+    "t": "Programma Sphere (preset Nord: piano ambient con archi leggeri sotto), scelto da Paolo. Verificato sulla base (versione Moulin Rouge): il piano porta da solo il primo minuto e mezzo, gli archi entrano verso 1:40 con la band. Synth A spento all'inizio, lo accendi lì. Finale forte: margine col tocco."
    },
    "stems": {
     "mix": "files/firework-mix.enc",
