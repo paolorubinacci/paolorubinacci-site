@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bozza</title>
+<style>body{margin:0;background:#12080a;color:#fff;font:18px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:grid;place-content:center;padding:24px;box-sizing:border-box}form{display:none;gap:12px;max-width:340px}input,button{font:inherit;padding:13px 14px;border:0;border-radius:0}button{background:#d3211b;color:#fff;font-weight:600}</style></head>
+<body><p id="m">Apro la bozza…</p><form id="f"><label for="c">Codice della bozza</label><input id="c" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"><button>Apri</button></form>
+<script>
+const m=document.getElementById("m"),f=document.getElementById("f");let S;try{S=localStorage.getItem("caveau")}catch(e){}
+async function apri(k){
+ const r=await fetch("page.bin?v=d25d5cc3");if(!r.ok)throw new Error("rete");
+ const b=new Uint8Array(await r.arrayBuffer()),q=await crypto.subtle.importKey("raw",new TextEncoder().encode(k),"PBKDF2",false,["deriveKey"]);
+ const a=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b.slice(0,16),iterations:250000,hash:"SHA-256"},q,{name:"AES-GCM",length:256},false,["decrypt"]);
+ const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},a,b.slice(28)));
+ try{localStorage.setItem("caveau",k)}catch(e){}
+ document.open();document.write(h);document.close()}
+function chiedi(t){m.textContent=t;f.style.display="grid"}
+async function prova(k){try{await apri(k)}catch(e){chiedi(e.message=="rete"||e instanceof TypeError?"La pagina non si è caricata. Controlla la connessione e riprova.":"Il codice non è giusto.")}}
+f.onsubmit=e=>{e.preventDefault();prova(document.getElementById("c").value.trim().toLowerCase())};
+const k=location.hash.slice(1)||S;k?prova(k):chiedi("Pagina riservata.");
+</script></body></html>
