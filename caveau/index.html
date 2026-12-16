@@ -5,7 +5,7 @@
 <script>
 const m=document.getElementById("m"),f=document.getElementById("f");let S;try{S=localStorage.getItem("caveau")}catch(e){}
 async function apri(k){
- const r=await fetch("page.bin?v=f9ac2dd9");if(!r.ok)throw new Error("rete");
+ const r=await fetch("page.bin?v=efca149e");if(!r.ok)throw new Error("rete");
  const b=new Uint8Array(await r.arrayBuffer()),q=await crypto.subtle.importKey("raw",new TextEncoder().encode(k),"PBKDF2",false,["deriveKey"]);
  const a=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b.slice(0,16),iterations:250000,hash:"SHA-256"},q,{name:"AES-GCM",length:256},false,["decrypt"]);
  const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},a,b.slice(28)));
